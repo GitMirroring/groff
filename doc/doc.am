@@ -340,7 +340,7 @@ doc/grnexmpl.ps: $(doc_srcdir)/grnexmpl.me $(doc_srcdir)/grnexmpl.g \
 #     special target.
 #       error: use variable 'SUFFIXES', not target '.SUFFIXES'
 # 4.  What about a target rule?  We'd have to explicitly write the first
-#     preprequisite name in the rule commands because NetBSD make (and
+#     prerequisite name in the rule commands because NetBSD make (and
 #     reportedly OpenBSD) refuses to honor the $< variable in target
 #     rules.
 #
