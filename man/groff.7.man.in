@@ -10581,6 +10581,8 @@ composite character mappings
 .RB ( pcomposite );
 environments
 .RB ( pev );
+fonts
+.RB ( pft);
 occupied font mounting positions
 .RB ( pfp );
 font translations
