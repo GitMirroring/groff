@@ -1,5 +1,23 @@
 2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (read_hyphenation_exception_word): Fix
+	assertion failure on input like `.hw -`.  Replace assert(3) call
+	with warning in category "char" and return `false`.
+
+	Fixes <https://savannah.gnu.org/bugs/?68972>.  Problem
+	introduced by me in commit 9f82762791, 10 April.  I said then:
+	"Replace a test of the index into the hyphenation exception word
+	being greater than zero with an assert(3)ion of the same inside
+	the branch, as it's now an invariant that a valid hyphenation
+	exception word contains a nonzero count of characters bearing
+	hyphenation codes."  That invariant still holds, but I didn't
+	think of the case where some wit would supply a hyphenation
+	exception word consisting _only_ of hyphens, which don't have a
+	hyphenation code but which we must accept in the input for this
+	function to do its job.
+
+2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/input.cpp (skip_rest_of_argument): Refactor to
 	simplify.  Strengthen part of our conditional operating on the
 	current token on the input stream from `!is_newline()` to

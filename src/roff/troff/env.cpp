@@ -4082,8 +4082,11 @@ static bool read_hyphenation_exception_word(unsigned char *word,
   }
   // A valid hyphenation exception word contains a nonzero count of
   // characters bearing hyphenation codes.
-  if (is_word_valid)
-    assert(i > 0);
+  if (is_word_valid && (0 == i)) {
+    warning(WARN_CHAR, "skipping hyphenation exception word"
+	    " containing only hyphens");
+    return false;
+  }
   word[i] = '\0';
   // Clark uses `unsigned char` here for a small nonnegative quantity
   // indicating the positions of hyphenation break points within a word
