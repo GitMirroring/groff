@@ -4077,9 +4077,7 @@ static bool read_hyphenation_exception_word(unsigned char *word,
     else {
       do
 	tok.next();
-      while (!tok.is_space()
-	     && !tok.is_newline()
-	     && !tok.is_eof());
+      while (!tok.is_space() && !tok.is_terminator());
     }
   }
   // A valid hyphenation exception word contains a nonzero count of

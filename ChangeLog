@@ -1,3 +1,10 @@
+2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/troff/env.cpp (read_hyphenation_exception_word):
+	Slightly refactor.  Migrate termination condition of `do` loop
+	to use the relatively new `token::is_terminator()` member
+	function, for brevity and clarity.
+
 2026-11-25  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	[soelim]: Test acceptance of backslashes in file names.
