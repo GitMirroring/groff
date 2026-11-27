@@ -16,10 +16,11 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
-#
 
 groff="${abs_top_builddir:-.}/test-groff"
 
 # Regression-test Savannah #60913.
 
 test -z "$(printf '.evc foo bar\n' | "$groff")"
+
+# vim:set autoindent expandtab shiftwidth=4 tabstop=4 textwidth=72:
