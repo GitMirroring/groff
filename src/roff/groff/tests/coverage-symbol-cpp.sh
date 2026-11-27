@@ -25,7 +25,6 @@ groff="${abs_top_builddir:-.}/test-groff"
 # unusual character in it.
 
 output=$(printf '.ds a"b foobar\n.pm a"b\n' | "$groff" -ww 2>&1)
-
 echo "$output"
 
 # vim:set autoindent expandtab shiftwidth=4 tabstop=4 textwidth=72:
