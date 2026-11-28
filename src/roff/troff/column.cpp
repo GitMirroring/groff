@@ -560,7 +560,7 @@ static void column_justify()
       if (read_vunits(&v, 'v')) {
 	js.append(nm, v);
 	int err = 0;
-	while (has_arg()) {
+	while (input_has_pending_argument()) {
 	  nm = read_long_identifier(true /* want_diagnostic */);
 	  if (nm.is_null()) {
 	    err = 1;

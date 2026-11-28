@@ -762,7 +762,8 @@ static void configure_page_offset_request()
   // The troff manual says that the default scaling indicator is v,
   // but it is in fact m: v wouldn't make sense for a horizontally
   // oriented request.
-  if (!has_arg() || !read_hunits(&n, 'm', topdiv->get_page_offset()))
+  if (!input_has_pending_argument()
+      || !read_hunits(&n, 'm', topdiv->get_page_offset()))
     n = topdiv->get_previous_page_offset();
   topdiv->set_page_offset(n);
   topdiv->modified_tag.incl(MTSM_PO);
@@ -772,7 +773,8 @@ static void configure_page_offset_request()
 static void configure_page_length_request() // .pl
 {
   vunits temp;
-  if (has_arg() && read_vunits(&temp, 'v', topdiv->get_page_length())) {
+  if (input_has_pending_argument()
+      && read_vunits(&temp, 'v', topdiv->get_page_length())) {
     if (temp < vresolution) {
       warning(WARN_RANGE, "setting computed page length %1u to device"
 			  " vertical motion quantum",
@@ -788,7 +790,7 @@ static void configure_page_length_request() // .pl
 
 static void when_request() // .wh
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "page trap location configuration request"
 	    " expects arguments");
     skip_line();
@@ -796,7 +798,7 @@ static void when_request() // .wh
   }
   vunits n;
   if (read_vunits(&n, 'v')) {
-    if (!has_arg())
+    if (!input_has_pending_argument())
       topdiv->remove_trap_at(n);
     else
       topdiv->add_trap(read_identifier(), n);
@@ -808,7 +810,7 @@ static void begin_page_request() // .bp
 {
   bool got_arg = false;
   int n = 0;
-  if (has_arg()
+  if (input_has_pending_argument()
       && read_integer_crement(&n, topdiv->get_page_number()))
     got_arg = true;
   while (!tok.is_terminator())
@@ -902,7 +904,7 @@ static void space_request() // .sp
     return;
   }
   vunits n;
-  if (!has_arg() || !read_vunits(&n, 'v'))
+  if (!input_has_pending_argument() || !read_vunits(&n, 'v'))
     n = curenv->get_vertical_spacing();
   while (!tok.is_terminator())
     tok.next();
@@ -932,7 +934,7 @@ BEGIN_TRAP token is not skipped over. */
 static void need_vertical_space_request() // .ne
 {
   vunits n = curenv->get_vertical_spacing();
-  if (has_arg() && !read_vunits(&n, 'v')) {
+  if (input_has_pending_argument() && !read_vunits(&n, 'v')) {
     skip_line();
     return;
   }
@@ -950,7 +952,7 @@ static void need_vertical_space_request() // .ne
 
 static void set_page_number_request() // .pn
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "page number assignment request expects an"
 	    " argument");
     skip_line();
@@ -969,7 +971,7 @@ vunits saved_space;
 static void save_vertical_space_request() // .sv
 {
   vunits x;
-  if (!has_arg() || !read_vunits(&x, 'v'))
+  if (!input_has_pending_argument() || !read_vunits(&x, 'v'))
     x = curenv->get_vertical_spacing();
   if (x < V0) {
     warning(WARN_RANGE, "ignoring request to save negative amount"
@@ -1048,10 +1050,10 @@ void top_level_diversion::print_diversion_trap()
 static void diversion_trap_request() // .dt
 {
   vunits n;
-  if (!has_arg())
+  if (!input_has_pending_argument())
     curdiv->clear_diversion_trap();
   else if (read_vunits(&n, 'v')) {
-    if (!has_arg())
+    if (!input_has_pending_argument())
       curdiv->clear_diversion_trap();
     else
       curdiv->set_diversion_trap(read_identifier(), n);
@@ -1069,7 +1071,7 @@ static void change_trap_request() // .ch
   symbol s = read_identifier(true /* want_diagnostic */);
   if (!s.is_null()) {
     vunits x;
-    if (has_arg() && read_vunits(&x, 'v'))
+    if (input_has_pending_argument() && read_vunits(&x, 'v'))
       topdiv->change_trap(s, x);
     else
       topdiv->remove_trap(s);
@@ -1105,7 +1107,7 @@ static void mark_request() // .mk
 static void return_request() // .rt
 {
   vunits dist = curdiv->marked_place - curdiv->get_vertical_position();
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     if (tok.ch() == int('-')) { // TODO: grochar
       tok.next();
       vunits x;
@@ -1126,7 +1128,7 @@ static void return_request() // .rt
 static void configure_vertical_position_traps_request() // .vpt
 {
   int n = 0;
-  if (has_arg() && read_integer(&n))
+  if (input_has_pending_argument() && read_integer(&n))
     honor_vertical_position_traps = (n > 0);
   else
     honor_vertical_position_traps = true;

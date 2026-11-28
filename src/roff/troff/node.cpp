@@ -6803,7 +6803,7 @@ static void dump_font_mounting_position(int pos)
 static void print_font_mounting_position_request() // .pfp
 {
   int pos; // mounting position
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     do {
       if (!read_integer(&pos)) {
 	skip_rest_of_argument();
@@ -6814,7 +6814,7 @@ static void print_font_mounting_position_request() // .pfp
 	continue;
       }
       dump_font_mounting_position(pos);
-    } while (has_arg());
+    } while (input_has_pending_argument());
   }
   else
     for (pos = 0; pos < mounted_font_size; pos++)
@@ -6887,7 +6887,7 @@ static bool is_nonnegative_integer(const char *str)
 
 static void translate_font_request() // .ftr
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "font translation request expects one or two"
 	    " font name arguments");
     skip_line();
@@ -6931,7 +6931,7 @@ static void translate_font_request() // .ftr
 static void print_font_translation_request() // .pftr
 {
   symbol from, to;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     do {
       from = read_identifier();
       if (from.is_null()) {
@@ -6948,7 +6948,7 @@ static void print_font_translation_request() // .pftr
       // `from` font might not even exist.
       if (strcmp(from.contents(), to.contents()) != 0)
 	errprint("%1\t%2\n", from.contents(), to.contents());
-    } while (has_arg());
+    } while (input_has_pending_argument());
   }
   else {
     dictionary_iterator iter(font_translation_dictionary);
@@ -6963,7 +6963,7 @@ static void print_font_translation_request() // .pftr
 
 static void mount_font_at_position_request() // .fp
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "font mounting request expects arguments");
     skip_line();
     return;
@@ -7084,7 +7084,7 @@ void font_family::invalidate_selected_font_mounting_position(int n)
 
 static void assign_style_to_font_mounting_position_request() // .sty
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "abstract style configuration request expects"
 	    " arguments");
     skip_line();
@@ -7095,7 +7095,7 @@ static void assign_style_to_font_mounting_position_request() // .sty
     if (n < 0)
       error("font mounting position %1 is negative", n);
     else {
-      if (!has_arg())
+      if (!input_has_pending_argument())
 	warning(WARN_MISSING, "abstract style configuration request"
 		" expects a style name as second argument");
       else {
@@ -7200,7 +7200,7 @@ static int underline_fontno = 2;
 
 static void select_underline_font_request() // .uf
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "underline font selection request expects an"
 	    " argument");
     skip_line();
@@ -7221,7 +7221,7 @@ int get_selected_underline_font_mounting_position()
 
 static void define_font_specific_character_request() // .fschar
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "font-specific fallback character definition"
 	    " request expects arguments");
     skip_line();
@@ -7234,7 +7234,7 @@ static void define_font_specific_character_request() // .fschar
     skip_line();
     return;
   }
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "font-specific fallback character definition"
 	    " request expects character definition argument");
     skip_line();
@@ -7248,11 +7248,12 @@ static void define_font_specific_character_request() // .fschar
 }
 
 // Because `rfschar` doesn't require spaces separating its "arguments"
-// (after the first), we don't use `has_arg()` except to determine
-// whether we have a first argument, and any beyond the first.
+// (after the first), we don't use `input_has_pending_argument()` except
+// to determine whether we have a first argument, and any beyond the
+// first.
 static void remove_font_specific_character_request() // .rfschar
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "font-specific fallback character removal"
 	    " request expects arguments");
     skip_line();
@@ -7306,7 +7307,7 @@ static void read_special_font_identifiers(special_font_list **sp)
     delete tem;
   }
   special_font_list **p = sp;
-  while (has_arg()) {
+  while (input_has_pending_argument()) {
     font_lookup_info flinfo;
     if (!read_and_resolve_font_identifier(&flinfo))
       font_lookup_error(flinfo, "to mark it as special");
@@ -7322,7 +7323,7 @@ static void read_special_font_identifiers(special_font_list **sp)
 
 static void set_font_specific_special_fonts_request() // .fspecial
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "font-specific special font selection request"
 	    " expects at least one argument");
     skip_line();
@@ -7345,7 +7346,7 @@ static void set_special_fonts_request() // .special
 
 static void zoom_font_request() // .fzoom
 {
-  if (!(has_arg())) {
+  if (!(input_has_pending_argument())) {
     warning(WARN_MISSING, "font zoom factor request expects arguments");
     skip_line();
     return;
@@ -7375,7 +7376,7 @@ static void zoom_font_request() // .fzoom
     skip_line();
     return;
   }
-  if (!(has_arg())) {
+  if (!(input_has_pending_argument())) {
     warning(WARN_MISSING, "font zoom factor request expects zoom factor"
 	    " argument");
     skip_line();
@@ -7486,7 +7487,7 @@ hunits env_narrow_space_width(environment *env)
 // when font 1 is selected"?
 static void embolden_font_request() // .bd
 {
-  if (!(has_arg())) {
+  if (!(input_has_pending_argument())) {
     warning(WARN_MISSING, "emboldening request expects arguments");
     skip_line();
     return;
@@ -7528,7 +7529,7 @@ static void embolden_font_request() // .bd
     return;
   }
   int n = flinfo.position;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     // XXX: Here's another useful `is_ordinary_character()` spot.
     if ((!tok.is_any_character())
 	|| tok.is_special_character()
@@ -7550,7 +7551,7 @@ static void embolden_font_request() // .bd
       }
       int f = flinfo2.position;
       units offset;
-      if (has_arg()
+      if (input_has_pending_argument()
 	  && read_measurement(&offset,
 			      (unsigned char)('u')) // TODO: grochar
 	  && (offset >= 1))
@@ -7570,7 +7571,7 @@ static void embolden_font_request() // .bd
 	mounted_font[n]->set_bold(hunits(offset - 1));
       else
 	mounted_font[n]->unbold();
-      if (has_arg())
+      if (input_has_pending_argument())
 	warning(WARN_FONT, "ignoring third argument to font emboldening"
 		" request when first interpreted as mounting position"
 		" and second as emboldening amount");
@@ -7635,7 +7636,7 @@ hunits track_kerning_function::compute(int size)
 
 static void configure_track_kerning_request() // .tkf
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "track kerning request expects arguments");
     skip_line();
     return;
@@ -7646,7 +7647,7 @@ static void configure_track_kerning_request() // .tkf
   else {
     int n = flinfo.position, min_s, max_s;
     hunits min_a, max_a;
-    if (has_arg()
+    if (input_has_pending_argument()
 	&& read_measurement(&min_s,
 			    (unsigned char)('z')) // TODO: grochar
 	&& read_hunits(&min_a,
@@ -7668,7 +7669,7 @@ static void configure_track_kerning_request() // .tkf
 
 static void constantly_space_font_request() // .cs
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "constant spacing request expects arguments");
     skip_line();
     return;
@@ -7678,10 +7679,10 @@ static void constantly_space_font_request() // .cs
     font_lookup_error(flinfo, "to configure constant spacing");
   else {
     int n = flinfo.position, x, y;
-    if (!has_arg() || !read_integer(&x))
+    if (!input_has_pending_argument() || !read_integer(&x))
       mounted_font[n]->set_constant_space(CONSTANT_SPACE_NONE);
     else {
-      if (!has_arg()
+      if (!input_has_pending_argument()
 	  || !read_measurement(&y,
 			       (unsigned char)('z'))) // TODO: grochar
 	mounted_font[n]->set_constant_space(CONSTANT_SPACE_RELATIVE, x);
@@ -7697,7 +7698,7 @@ static void constantly_space_font_request() // .cs
 
 static void print_font_properties_request() // .pft
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "font property report request"
 	    " expects arguments");
     skip_line();
@@ -7721,7 +7722,7 @@ static void print_font_properties_request() // .pft
       errprint(" resolves to mounting position %1", mp);
     errprint("\n");
     mounted_font[mp]->dump();
-  } while (has_arg());
+  } while (input_has_pending_argument());
   fflush(stderr);
   skip_line();
 }
@@ -7729,7 +7730,7 @@ static void print_font_properties_request() // .pft
 static void set_ligature_mode_request() // .lg
 {
   int lig;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     if (read_integer(&lig)) {
       if ((lig < 0) || (lig > 2)) {
 	warning(WARN_RANGE, "ligature mode must be in range 0..2,"
@@ -7748,7 +7749,7 @@ static void set_ligature_mode_request() // .lg
 static void set_kerning_mode_request() // .kern
 {
   int k;
-  if (has_arg() && read_integer(&k))
+  if (input_has_pending_argument() && read_integer(&k))
     global_kern_mode = (k > 0);
   else
     global_kern_mode = true;

@@ -129,7 +129,7 @@ public:
 
 extern token tok;		// the current token
 
-extern bool has_arg(bool /* peeking */ = false);
+extern bool input_has_pending_argument(bool /* peeking */ = false);
 extern void skip_rest_of_argument();
 extern void skip_line();
 extern symbol read_identifier(bool /* want_diagnostic */ = false);

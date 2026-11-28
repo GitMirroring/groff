@@ -242,7 +242,7 @@ void environment::mark_last_line()
 void widow_control_request() // .wdc
 {
   int n;
-  if (has_arg() && read_integer(&n))
+  if (input_has_pending_argument() && read_integer(&n))
     curenv->want_widow_control = (n > 0);
   else
     curenv->want_widow_control = true;
@@ -1414,7 +1414,7 @@ static void point_size() // .ps
     return;
   }
   int n;
-  if (has_arg()
+  if (input_has_pending_argument()
       && read_measurement_crement(&n,
 				  (unsigned char)('z'), // TODO: grochar
 				  curenv->get_requested_point_size()))
@@ -1430,7 +1430,7 @@ static void point_size() // .ps
 
 static void override_available_type_sizes_request() // .sizes
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "available font sizes override request"
 	    " expects at least one argument");
     skip_line();
@@ -1488,7 +1488,7 @@ static void override_available_type_sizes_request() // .sizes
 
 static void space_size() // .ss
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "space size configuration request expects"
 	    " at least one argument");
     skip_line();
@@ -1501,7 +1501,7 @@ static void space_size() // .ss
 			  " '%1'", n);
     else
       curenv->set_interword_space_size(n);
-    if (has_arg() && read_integer(&n))
+    if (input_has_pending_argument() && read_integer(&n))
       if (n < 0)
 	warning(WARN_RANGE, "ignoring negative supplemental"
 		" inter-sentence space size: '%1'", n);
@@ -1549,7 +1549,7 @@ static void cancel_temporary_indentation()
 void center() // .ce
 {
   int n;
-  if (!has_arg() || !read_integer(&n))
+  if (!input_has_pending_argument() || !read_integer(&n))
     n = 1;
   else if (n < 0)
     n = 0;
@@ -1570,7 +1570,7 @@ void center() // .ce
 void right_justify() // .rj
 {
   int n;
-  if (!has_arg() || !read_integer(&n))
+  if (!input_has_pending_argument() || !read_integer(&n))
     n = 1;
   else if (n < 0)
     n = 0;
@@ -1591,7 +1591,8 @@ void right_justify() // .rj
 void line_length() // .ll
 {
   hunits temp;
-  if (has_arg() && read_hunits(&temp, 'm', curenv->line_length)) {
+  if (input_has_pending_argument()
+      && read_hunits(&temp, 'm', curenv->line_length)) {
     if (temp < hresolution) {
       warning(WARN_RANGE, "setting computed line length %1u to device"
 			  " horizontal motion quantum",
@@ -1610,7 +1611,8 @@ void line_length() // .ll
 void title_length() // .lt
 {
   hunits temp;
-  if (has_arg() && read_hunits(&temp, 'm', curenv->title_length)) {
+  if (input_has_pending_argument()
+      && read_hunits(&temp, 'm', curenv->title_length)) {
     if (temp < hresolution) {
       warning(WARN_RANGE, "setting computed title length %1u to device"
 			  " horizontal motion quantum",
@@ -1628,7 +1630,8 @@ void title_length() // .lt
 void vertical_spacing() // .vs
 {
   vunits temp;
-  if (has_arg() && read_vunits(&temp, 'p', curenv->vertical_spacing)) {
+  if (input_has_pending_argument()
+      && read_vunits(&temp, 'p', curenv->vertical_spacing)) {
     if (temp < V0) {
       warning(WARN_RANGE, "vertical spacing must be nonnegative");
       temp = vresolution;
@@ -1644,8 +1647,8 @@ void vertical_spacing() // .vs
 void post_vertical_spacing() // .pvs
 {
   vunits temp;
-  if (has_arg() && read_vunits(&temp, 'p',
-			      curenv->post_vertical_spacing)) {
+  if (input_has_pending_argument()
+      && read_vunits(&temp, 'p', curenv->post_vertical_spacing)) {
     if (temp < V0) {
       warning(WARN_RANGE, "post-vertical spacing must be nonnegative");
       temp = V0;
@@ -1661,7 +1664,7 @@ void post_vertical_spacing() // .pvs
 void line_spacing() // .ls
 {
   int temp;
-  if (has_arg() && read_integer(&temp)) {
+  if (input_has_pending_argument() && read_integer(&temp)) {
     if (temp < 1) {
       warning(WARN_RANGE, "line spacing value '%1' is out of range;"
 	      " assuming '1'", temp);
@@ -1678,7 +1681,8 @@ void line_spacing() // .ls
 void indent() // .in
 {
   hunits temp;
-  if (has_arg() && read_hunits(&temp, 'm', curenv->indent)) {
+  if (input_has_pending_argument()
+      && read_hunits(&temp, 'm', curenv->indent)) {
     if (temp < H0) {
       warning(WARN_RANGE, "treating %1u indentation as zero",
 	      temp.to_units());
@@ -1703,7 +1707,7 @@ static void temporary_indent_request() // .ti
   hunits amount = H0;
   if (was_invoked_with_regular_control_character)
     curenv->do_break();
-  if (!has_arg())
+  if (!input_has_pending_argument())
     cancel_temporary_indentation();
   else {
     bool is_valid = true;
@@ -1733,7 +1737,7 @@ static void temporary_indent_request() // .ti
 void configure_underlining(bool want_spaces_underlined)
 {
   int n;
-  if (!has_arg() || !read_integer(&n))
+  if (!input_has_pending_argument() || !read_integer(&n))
     n = 1;
   if (n <= 0) {
     if (curenv->underlined_line_count > 0) {
@@ -1791,7 +1795,7 @@ void margin_character() // .mc
       curenv->margin_character_flags = environment::MC_ON
 				       | environment::MC_NEXT;
       hunits d;
-      if (has_arg() && read_hunits(&d, 'm'))
+      if (input_has_pending_argument() && read_hunits(&d, 'm'))
 	curenv->margin_character_distance = d;
     }
   }
@@ -1802,7 +1806,7 @@ void number_lines() // .nm
 {
   delete_node_list(curenv->numbering_nodes);
   curenv->numbering_nodes = 0 /* nullptr */;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     node *nd = 0 /* nullptr */;
     for (int i = '9'; i >= '0'; i--) {
       node *tem = make_node(charset_table[i], curenv);
@@ -1828,7 +1832,7 @@ void number_lines() // .nm
     else
       while (!tok.is_space() && !tok.is_terminator())
 	tok.next();
-    if (has_arg()) {
+    if (input_has_pending_argument()) {
       if (!tok.is_usable_as_delimiter()) { // XXX abuse of function
 	if (read_integer(&n)) {
 	  if (n <= 0) {
@@ -1842,7 +1846,7 @@ void number_lines() // .nm
       else
 	while (!tok.is_space() && !tok.is_terminator())
 	  tok.next();
-      if (has_arg()) {
+      if (input_has_pending_argument()) {
 	if (!tok.is_usable_as_delimiter()) { // XXX abuse of function
 	  if (read_integer(&n))
 	    curenv->number_text_separation = n;
@@ -1850,7 +1854,8 @@ void number_lines() // .nm
 	else
 	  while (!tok.is_space() && !tok.is_terminator())
 	    tok.next();
-	if (has_arg() && !tok.is_usable_as_delimiter() // XXX abuse of function
+	if (input_has_pending_argument()
+	    && !tok.is_usable_as_delimiter() // XXX abuse of function
 	    && read_integer(&n))
 	  curenv->line_number_indent = n;
       }
@@ -1862,8 +1867,8 @@ void number_lines() // .nm
 void no_number() // .nn
 {
   int n;
-  if (has_arg() && read_integer(&n))
-    curenv->no_number_count = n > 0 ? n : 0;
+  if (input_has_pending_argument() && read_integer(&n))
+    curenv->no_number_count = (n > 0) ? n : 0;
   else
     curenv->no_number_count = 1;
   skip_line();
@@ -1878,7 +1883,7 @@ void no_hyphenate() // .nh
 void hyphenate_request() // .hy
 {
   int n;
-  if (has_arg() && read_integer(&n)) {
+  if (input_has_pending_argument() && read_integer(&n)) {
     if (n < HYPHEN_NONE) {
       warning(WARN_RANGE, "ignoring negative hyphenation mode: %1", n);
     } else if (n > HYPHEN_MAX) {
@@ -1899,7 +1904,7 @@ void hyphenate_request() // .hy
 
 void set_hyphenation_mode_default() // .hydefault
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "hyphenation mode default setting request"
 	    " expects an argument");
     skip_line();
@@ -1932,7 +1937,7 @@ static void hyphenation_character_request() // .hc
 void hyphen_line_max_request() // .hlm
 {
   int n;
-  if (has_arg() && read_integer(&n))
+  if (input_has_pending_argument() && read_integer(&n))
     curenv->hyphen_line_max = n;
   else
     curenv->hyphen_line_max = -1;
@@ -2765,7 +2770,7 @@ static void break_with_forced_adjustment_request() //. brp
 
 void title() // .tl
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "title line request expects a delimited"
 	    " argument");
     skip_line();
@@ -2835,7 +2840,7 @@ void title() // .tl
 void adjust() // .ad
 {
   curenv->adjust_mode |= 1;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     int c = tok.ch(); // safely compares to char literals; TODO: grochar
     switch (c) {
     case 'l':
@@ -2880,7 +2885,7 @@ void do_input_trap(bool respect_continuation)
   curenv->input_trap = 0 /* nullptr */;
   curenv->continued_input_trap = respect_continuation;
   int n;
-  if (has_arg() && read_integer(&n)) {
+  if (input_has_pending_argument() && read_integer(&n)) {
     if (n <= 0)
       warning(WARN_RANGE,
 	      "input trap line count must be greater than zero");
@@ -3111,7 +3116,7 @@ static void configure_tab_stops_request() // .ta
   bool is_first_stop = true;
   bool is_repeating_stop = false;
   tab_stops tabs;
-  while (has_arg()) {
+  while (input_has_pending_argument()) {
     if (tok.ch() == TAB_REPEAT_CHAR) {
       tok.next();
       is_repeating_stop = true;
@@ -3179,7 +3184,7 @@ static void field_characters_request() // .fc
 static void line_tabs_request() // .linetabs
 {
   int n;
-  if (has_arg() && read_integer(&n))
+  if (input_has_pending_argument() && read_integer(&n))
     curenv->configure_line_tabs(n > 0);
   else
     curenv->configure_line_tabs(true);
@@ -3819,7 +3824,7 @@ static void print_environment_request() // .pev
 {
   symbol s;
   environment *e;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     do {
       s = read_identifier();
       if (s.is_null()) {
@@ -3834,7 +3839,7 @@ static void print_environment_request() // .pev
 	fflush(stderr);
 	e->dump();
       }
-    } while(has_arg());
+    } while(input_has_pending_argument());
   }
   else {
     errprint("environment stack:\n");
@@ -3922,7 +3927,7 @@ hyphenation_language *current_language = 0 /* nullptr */;
 
 static void select_hyphenation_language()
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     current_language = 0 /* nullptr */;
     skip_line();
     return;
@@ -3942,7 +3947,7 @@ static void select_hyphenation_language()
 
 static void environment_copy() // .evc
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "environment copy request expects an"
 	    " argument");
     skip_line();
@@ -3969,7 +3974,7 @@ static void environment_switch_request() // .ev
     skip_line();
     return;
   }
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     // Push environment named in argument onto the stack.
     symbol nm = read_long_identifier();
     if (nm.is_null()) {
@@ -4100,7 +4105,7 @@ static bool read_hyphenation_exception_word(unsigned char *word,
 
 static void add_hyphenation_exception_words_request() // .hw
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "hyphenation exception word request expects"
 	    " one or more arguments");
     skip_line();
@@ -4149,7 +4154,7 @@ static void add_hyphenation_exception_words_request() // .hw
       if (tem != 0 /* nullptr */)
 	delete[] tem;
     }
-  } while (has_arg());
+  } while (input_has_pending_argument());
   skip_line();
 }
 
@@ -4161,7 +4166,7 @@ static void remove_hyphenation_exception_words_request() // .rhw
     skip_line();
     return;
   }
-  while (has_arg()) {
+  while (input_has_pending_argument()) {
     // C++11: constexpr
     static const size_t readbufsz = WORD_MAX;
     // C++03: char readbuf[readbufsz]();
@@ -4175,7 +4180,7 @@ static void remove_hyphenation_exception_words_request() // .rhw
       if (word != 0 /* nullptr */)
 	current_language->exceptions.remove(rbuf);
     }
-    if (!has_arg()) {
+    if (!input_has_pending_argument()) {
       skip_line();
       return;
     }
@@ -4183,7 +4188,7 @@ static void remove_hyphenation_exception_words_request() // .rhw
   dictionary_iterator iter(current_language->exceptions);
   symbol entry;
   unsigned char *word = 0 /* nullptr */;
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     while (iter.get(&entry, 0 /* nullptr */)) {
       assert(!entry.is_null());
       // The exception word symbol's contents contains a space if it's
@@ -4220,7 +4225,7 @@ static void print_hyphenation_exceptions_request() // .phw
   // C++03: char wordbuf[bufsz]();
   char wordbuf[bufsz]; // We need to `errprint()` it, so not `unsigned`.
   (void) memset(wordbuf, '\0', bufsz);
-  while (has_arg()) {
+  while (input_has_pending_argument()) {
     // C++11: constexpr
     static const size_t readbufsz = WORD_MAX;
     // C++03: char readbuf[readbufsz]();
@@ -4255,7 +4260,7 @@ static void print_hyphenation_exceptions_request() // .phw
 	assert(0U == *bp);
       }
     }
-    if (!has_arg()) {
+    if (!input_has_pending_argument()) {
       skip_line();
       return;
     }
@@ -4971,7 +4976,7 @@ static void update_hyphenation_patterns_from_file(bool appending)
 
 static void load_hyphenation_patterns_from_file_request() // .hpf
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "hyphenation pattern load request expects"
 	    " argument");
     skip_line();
@@ -4985,7 +4990,7 @@ static void load_hyphenation_patterns_from_file_request() // .hpf
 
 static void append_hyphenation_patterns_from_file_request() // .hpfa
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "hyphenation pattern appendment request"
 	    " expects argument");
     skip_line();

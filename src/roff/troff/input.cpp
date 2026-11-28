@@ -229,7 +229,7 @@ static void assign_escape_character_request() // .ec
 {
   unsigned char ec = 0U;
   bool is_invalid = false;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     if (tok.ch() == 0U)
       is_invalid = true;
     else
@@ -288,7 +288,7 @@ static void assign_control_character_request() // .cc
 {
   unsigned char cc = 0U;
   bool is_invalid = false;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     if (tok.ch() == 0U)
       is_invalid = true;
     else
@@ -329,7 +329,7 @@ static void assign_no_break_control_character_request() // .c2
 {
   unsigned char nbcc = 0U;
   bool is_invalid = false;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     if (tok.ch() == 0U)
       is_invalid = true;
     else
@@ -997,7 +997,7 @@ static void backtrace_request() // .backtrace
 static void next_file_request() // .nx
 {
   char *filename = 0 /* nullptr */;
-  if (has_arg(true /* peeking */)) {
+  if (input_has_pending_argument(true /* peeking */)) {
     filename = read_rest_of_line_as_argument();
     tok.next();
   }
@@ -1019,7 +1019,7 @@ static void next_file_request() // .nx
 static void shift_request() // .shift
 {
   int n = 0;
-  if (!has_arg())
+  if (!input_has_pending_argument())
     n = 1;
   else
     (void) read_integer(&n);
@@ -1698,7 +1698,7 @@ static void activate_color() // .color
 {
   int n;
   bool is_color_desired = false;
-  if (has_arg() && read_integer(&n))
+  if (input_has_pending_argument() && read_integer(&n))
     is_color_desired = (n > 0);
   else
     is_color_desired = true;
@@ -1712,7 +1712,7 @@ static void activate_color() // .color
 
 static void define_color() // .defcolor
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "color definition request expects arguments");
     skip_line();
     return;
@@ -1723,7 +1723,7 @@ static void define_color() // .defcolor
     skip_line();
     return;
   }
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "color definition request"
 	    " expects color space and channel value arguments");
     skip_line();
@@ -1740,7 +1740,7 @@ static void define_color() // .defcolor
     skip_line();
     return;
   }
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "color definition request"
 	    " expects color channel value argument(s)");
     skip_line();
@@ -1775,7 +1775,7 @@ static void print_color_request() // .pcolor
 {
   symbol key;
   color *value;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     do {
       key = read_identifier();
       if (key.is_null()) {
@@ -1786,7 +1786,7 @@ static void print_color_request() // .pcolor
       value = static_cast<color *>(color_dictionary.lookup(key));
       if (value != 0 /* nullptr */)
 	errprint("%1\t%2\n", key.contents(), value->print_color());
-    } while (has_arg());
+    } while (input_has_pending_argument());
   }
   else {
     dictionary_iterator iter(color_dictionary);
@@ -2283,13 +2283,13 @@ void token::diagnose_non_character()
 // After string interpolation, this reads like:
 //   .defcolor   gray 0.5f
 // ...so the color name is "gray" and the request handler rejects "0.5f"
-// as an invalid color space.  Another reason is that `read_identifer()`
-// and similar functions return a class object, like `symbol`, which has
-// state beyond string contents, and member functions like `is_null()`
-// and `is_empty()` which can be used to determine whether a valid
-// object was returned.  With C strings, all we have are null pointer
-// checks.
-bool has_arg(bool peeking)
+// as an invalid color space.  Another reason is that
+// `read_identifier()` and similar functions return a class object, like
+// `symbol`, which has state beyond string contents, and member
+// functions like `is_null()` and `is_empty()` which can be used to
+// determine whether a valid object was returned.  With C strings, all
+// we have are null pointer checks.
+bool input_has_pending_argument(bool peeking)
 {
   if (!tok.is_space())
     return false;
@@ -3331,7 +3331,7 @@ void skip_line()
 static void configure_att_compatibility_mode_request() // .cp
 {
   int n;
-  if (has_arg() && read_integer(&n))
+  if (input_has_pending_argument() && read_integer(&n))
     want_att_compat = (n > 0);
   else
     want_att_compat = true;
@@ -3546,7 +3546,7 @@ static void exit_request() // .ex
 
 static void return_macro_request() // .return
 {
-  if (has_arg() && (tok.ch() != 0U))
+  if (input_has_pending_argument() && (tok.ch() != 0U))
     input_stack::pop_macro();
   input_stack::pop_macro();
   tok.next();
@@ -3582,7 +3582,7 @@ std::stack<bool> want_att_compat_stack;
 
 static void do_request() // .do
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "groff syntax interpretation request expects"
 	    " a request or macro as argument");
     skip_line();
@@ -4449,7 +4449,7 @@ static void print_macro_request() // .pm
   request_or_macro *rm;
   macro *m = 0 /* nullptr */;
   symbol s;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     do {
       s = read_identifier();
       if (s.is_null()) {
@@ -4467,7 +4467,7 @@ static void print_macro_request() // .pm
 	errprint("}\n");
 	fflush(stderr);
       }
-    } while (has_arg());
+    } while (input_has_pending_argument());
   }
   else {
     object_dictionary_iterator iter(request_dictionary);
@@ -5224,7 +5224,7 @@ static void read_from_terminal_request() // .rd
   macro_iterator *mi = new macro_iterator;
   bool is_reading_from_terminal = bool(isatty(fileno(stdin)));
   bool had_prompt = false;
-  if (has_arg(true /* peeking */)) {
+  if (input_has_pending_argument(true /* peeking */)) {
     int c = read_character_in_copy_mode(0 /* nullptr */);
     while (' ' == c)
       c = read_character_in_copy_mode(0 /* nullptr */);
@@ -5430,7 +5430,7 @@ void define_character(char_mode mode, const char *font_name)
 
 static void define_character_request() // .char
 {
-  if (!has_arg(true /* peek; we want to read in copy mode */)) {
+  if (!input_has_pending_argument(true /* peek */)) {
     warning(WARN_MISSING, "character definition request expects"
 	    " arguments");
     skip_line();
@@ -5441,7 +5441,7 @@ static void define_character_request() // .char
 
 static void define_fallback_character_request() // .fchar
 {
-  if (!has_arg(true /* peek; we want to read in copy mode */)) {
+  if (!input_has_pending_argument(true /* peek */)) {
     warning(WARN_MISSING, "fallback character definition request"
 	    " expects arguments");
     skip_line();
@@ -5452,7 +5452,7 @@ static void define_fallback_character_request() // .fchar
 
 static void define_special_character_request() // .schar
 {
-  if (!has_arg(true /* peek; we want to read in copy mode */)) {
+  if (!input_has_pending_argument(true /* peek */)) {
     warning(WARN_MISSING, "special character definition request expects"
 	    " arguments");
     skip_line();
@@ -5462,11 +5462,10 @@ static void define_special_character_request() // .schar
 }
 
 // Because `pchar` doesn't require spaces separating its "arguments",
-// we don't use `has_arg()` except initially to determine whether we
-// have any arguments at all.
+// we don't use `input_has_pending_argument()` except initially.
 static void print_character_request() // .pchar
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "character report request expects arguments");
     skip_line();
     return;
@@ -5494,12 +5493,11 @@ static void print_character_request() // .pchar
 }
 
 
-// Because `rchar` doesn't require spaces separating its "arguments",
-// we don't use `has_arg()` except initially to determine whether we
-// have any arguments at all.
+// Because `rchar` doesn't require spaces separating its "arguments", we
+// don't use `input_has_pending_argument()` except initially.
 static void remove_character_request() // .rchar
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "character definition removal request expects"
 	    " arguments");
     skip_line();
@@ -5877,7 +5875,7 @@ static void ignore() // .ig
 
 static void remove_macro() // .rm
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "name removal request expects arguments");
     skip_line();
     return;
@@ -5888,7 +5886,7 @@ static void remove_macro() // .rm
       skip_rest_of_argument();
     else
       request_dictionary.remove(s);
-    if (!has_arg())
+    if (!input_has_pending_argument())
       break;
   }
   skip_line();
@@ -5896,7 +5894,7 @@ static void remove_macro() // .rm
 
 static void rename_macro() // .rn
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "renaming request expects arguments");
     skip_line();
     return;
@@ -5907,7 +5905,7 @@ static void rename_macro() // .rn
     skip_line();
     return;
   }
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "renaming request expects two arguments");
     skip_line();
     return;
@@ -5924,7 +5922,7 @@ static void rename_macro() // .rn
 
 static void alias_macro() // .als
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "name aliasing request expects arguments");
     skip_line();
     return;
@@ -5935,7 +5933,7 @@ static void alias_macro() // .als
     skip_line();
     return;
   }
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "name aliasing request"
 			  " expects two arguments");
     skip_line();
@@ -5954,7 +5952,7 @@ static void alias_macro() // .als
 
 static void chop_request() // .chop
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "chop request expects an argument");
     skip_line();
     return;
@@ -6020,7 +6018,7 @@ static void do_string_case_transform(case_xform_mode mode)
 // Transform each byte of the string argument's contents to lowercase.
 static void stringdown_request() // .stringdown
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "string downcasing request expects an"
 	    " argument");
     skip_line();
@@ -6033,7 +6031,7 @@ static void stringdown_request() // .stringdown
 // Transform each byte of the string argument's contents to uppercase.
 static void stringup_request() // .stringup
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "string upcasing request expects an"
 	    " argument");
     skip_line();
@@ -6045,7 +6043,7 @@ static void stringup_request() // .stringup
 
 static void substring_request() // .substring
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "substring request expects arguments");
     skip_line();
     return;
@@ -6061,7 +6059,7 @@ static void substring_request() // .substring
 	    s.contents());
     else {
       int end = -1;
-      if (!has_arg() || read_integer(&end)) {
+      if (!input_has_pending_argument() || read_integer(&end)) {
 	int len = m->get_length();
 	string_iterator iter1(*m);
 	// We don't apply substring operations to internally generated
@@ -6150,7 +6148,7 @@ static void substring_request() // .substring
 
 static void length_request() // .length
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "length computation request expects"
 	    " arguments");
     skip_line();
@@ -6195,7 +6193,7 @@ static void length_request() // .length
 
 static void asciify_request() // .asciify
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "diversion asciification request expects a"
 	    " diversion identifier as argument");
     skip_line();
@@ -6231,7 +6229,7 @@ static void asciify_request() // .asciify
 
 static void unformat_macro() // .unformat
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "diversion unformatting request expects a"
 	    " diversion identifier as argument");
     skip_line();
@@ -6766,7 +6764,7 @@ static const symbol percent_symbol("%");
 
 void read_title_parts(node **part, hunits *part_width)
 {
-  if (!has_arg())
+  if (!input_has_pending_argument())
     return;
   token start(tok);
   if (!want_att_compat && !tok.is_usable_as_delimiter())
@@ -7099,7 +7097,7 @@ static node *do_device_extension() // \X
 
 static void device_request() // .device
 {
-  if (!has_arg(true /* peek; we want to read in copy mode */)) {
+  if (!input_has_pending_argument(true /* peek */)) {
     warning(WARN_MISSING, "device extension request expects an"
 	    " argument");
     skip_line();
@@ -7216,7 +7214,7 @@ static void device_macro_request() // .devicem
 
 static void output_request() // .output
 {
-  if (!has_arg(true /* peek; we want to read in copy mode */)) {
+  if (!input_has_pending_argument(true /* peek */)) {
     warning(WARN_MISSING, "output request expects arguments");
     skip_line();
     return;
@@ -7352,7 +7350,7 @@ static int get_file_line(const char **filename, int *lineno)
 
 static void line_file() // .lf
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING,
 	    "line and file name report configuration request"
 	    " expects at least one argument");
@@ -7361,7 +7359,7 @@ static void line_file() // .lf
   }
   int n;
   if (read_integer(&n)) {
-    if (has_arg(true /* peeking */)) {
+    if (input_has_pending_argument(true /* peeking */)) {
       const char *reported_file_name = read_rest_of_line_as_argument();
       if (reported_file_name != 0 /* nullptr */)
 	; // TODO: Add `reported_file_name` to file name set.
@@ -7645,7 +7643,7 @@ static bool is_conditional_expression_true()
 
 static void if_else_request() // .ie
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "if-else request expects arguments");
     skip_line();
     return;
@@ -7655,7 +7653,7 @@ static void if_else_request() // .ie
 
 static void if_request() // .if
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "if-then request expects arguments");
     skip_line();
     return;
@@ -7682,7 +7680,7 @@ static bool want_loop_break = false;
 
 static void while_request()
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "while loop request expects arguments");
     skip_line();
     return;
@@ -7801,7 +7799,7 @@ static void do_source(bool quietly)
 
 static void source_request() // .so
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "file sourcing request expects an argument");
     skip_line();
     return;
@@ -7813,7 +7811,7 @@ static void source_request() // .so
 // nonexistence
 static void source_quietly_request() // .soquiet
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "quiet file sourcing request expects an"
 	    " argument");
     skip_line();
@@ -7824,7 +7822,7 @@ static void source_quietly_request() // .soquiet
 
 static void pipe_source_request() // .pso
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "piped command sourcing request expects"
 	    " arguments");
     skip_line();
@@ -8299,7 +8297,7 @@ inline bool psbb_locator::skip_to_trailer(void)
 
 static void ps_bbox_request() // .psbb
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "PostScript file bounding box extraction"
 	    " request expects an argument");
     skip_line();
@@ -8462,7 +8460,7 @@ const char *input_char_description(int c)
 
 static void tag() // .tag
 {
-  if (has_arg(true /* peeking */)) {
+  if (input_has_pending_argument(true /* peeking */)) {
     string s;
     int c;
     for (;;) {
@@ -8488,7 +8486,7 @@ static void tag() // .tag
 
 static void taga() // .taga
 {
-  if (has_arg(true /* peeking */)) {
+  if (input_has_pending_argument(true /* peeking */)) {
     string s;
     int c;
     for (;;) {
@@ -8527,7 +8525,7 @@ static void taga() // .taga
 static void terminal_write(bool do_append_newline,
 			   bool interpret_leading_spaces)
 {
-  if (has_arg(true /* peeking */)) {
+  if (input_has_pending_argument(true /* peeking */)) {
     int c;
     for (;;) {
       c = read_character_in_copy_mode(0 /* nullptr */);
@@ -8607,7 +8605,7 @@ static void print_stream_request() // .pstream
   grostream *grost;
   bool need_comma = false;
   errprint("[");
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     do {
       nm = read_identifier();
       if (nm.is_null()) {
@@ -8621,7 +8619,7 @@ static void print_stream_request() // .pstream
 	grost->dump(nm);
 	need_comma = true;
       }
-    } while (has_arg());
+    } while (input_has_pending_argument());
   }
   else {
     object_dictionary_iterator iter(stream_dictionary);
@@ -8681,7 +8679,7 @@ static void open_file(bool appending)
 
 static void open_request() // .open
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "file writing request expects arguments");
     skip_line();
     return;
@@ -8699,7 +8697,7 @@ static void open_request() // .open
 
 static void opena_request() // .opena
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "file appending request expects arguments");
     skip_line();
     return;
@@ -8761,7 +8759,7 @@ static void close_all_streams()
 
 static void close_request() // .close
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "stream closing request expects an argument");
     skip_line();
     return;
@@ -8798,7 +8796,7 @@ static void do_write_request(bool do_append_newline)
     skip_line();
     return;
   }
-  if (has_arg(true /* peeking */)) {
+  if (input_has_pending_argument(true /* peeking */)) {
     int c = read_character_in_copy_mode(0 /* nullptr */);
     while (' ' == c)
       c = read_character_in_copy_mode(0 /* nullptr */);
@@ -8864,7 +8862,7 @@ static void stream_write_macro_request() // .writem
 
 static void warnscale_request() // .warnscale
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "warning scaling unit configuration request"
 	    " expects a scaling unit argument");
     skip_line();
@@ -8895,7 +8893,7 @@ static void warnscale_request() // .warnscale
 static void spreadwarn_request() // .spreadwarn
 {
   hunits n;
-  if (has_arg() && read_hunits(&n, 'm')) {
+  if (input_has_pending_argument() && read_hunits(&n, 'm')) {
     if (n < 0)
       n = 0;
     hunits em = curenv->get_size();
@@ -9023,7 +9021,7 @@ static void do_translate(bool transparently, bool as_input)
 
 static void translate() // .tr
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "character translation request expects"
 	    " sequence of character pairs as argument");
     skip_line();
@@ -9034,7 +9032,7 @@ static void translate() // .tr
 
 static void translate_no_transparent() // .trnt
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "character non-diversion translation request"
 	    " expects sequence of character pairs as argument");
     skip_line();
@@ -9045,7 +9043,7 @@ static void translate_no_transparent() // .trnt
 
 static void translate_input() // .trin
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "character non-asciification translation"
 	    " request expects sequence of character pairs as argument");
     skip_line();
@@ -9055,11 +9053,12 @@ static void translate_input() // .trin
 }
 
 // Because `cflags` doesn't require spaces separating its "arguments"
-// (after the first), we don't use `has_arg()` except to determine
-// whether we have a first argument, and any beyond the first.
+// (after the first), we don't use `input_has_pending_argument()` except
+// to determine whether we have a first argument, and any beyond the
+// first.
 static void set_character_flags_request() // .cflags
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "character flags configuration request"
 	    " expects arguments");
     skip_line();
@@ -9087,7 +9086,7 @@ static void set_character_flags_request() // .cflags
     skip_line();
     return;
   }
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "character flags configuration request"
 	    " expects one or more characters to configure");
     skip_line();
@@ -9109,12 +9108,11 @@ static void set_character_flags_request() // .cflags
   skip_line();
 }
 
-// Because `hcode` doesn't require spaces separating its "arguments",
-// we don't use `has_arg()` except initially to determine whether we
-// have any arguments at all.
+// Because `hcode` doesn't require spaces separating its "arguments", we
+// don't use `input_has_pending_argument()` except initially.
 static void set_hyphenation_codes() // .hcode
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "hyphenation code assignment request expects"
 	    " arguments");
     skip_line();
@@ -9183,7 +9181,7 @@ static void hyphenation_patterns_file_code() // .hpfcode
 {
   error("hyphenation pattern file code assignment request will be"
 	" withdrawn in a future groff release; migrate to 'hcode'");
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "hyphenation pattern file code assignment"
 	    " request expects arguments");
     skip_line();
@@ -9192,7 +9190,7 @@ static void hyphenation_patterns_file_code() // .hpfcode
   while (!tok.is_terminator()) {
     int n1, n2;
     if (read_integer(&n1) && ((0 <= n1) && (n1 <= 255))) {
-      if (!has_arg()) {
+      if (!input_has_pending_argument()) {
 	error("missing output hyphenation code");
 	break;
       }
@@ -9723,7 +9721,7 @@ const char *readonly_mask_register::get_string()
 
 static void abort_request() // .ab
 {
-  if (has_arg(true /* peeking */)) {
+  if (input_has_pending_argument(true /* peeking */)) {
     int c;
     if (tok.is_eof())
       c = EOF;
@@ -9793,7 +9791,7 @@ char *read_rest_of_line_as_argument()
 
 static void pipe_output() // .pi
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "output piping request expects a system"
 	    " command as argument");
     skip_line();
@@ -9836,7 +9834,7 @@ static int system_status;
 
 static void system_request() // .sy
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "system command execution request expects a"
 	    " system command as argument");
     skip_line();
@@ -9860,7 +9858,7 @@ static void system_request() // .sy
 
 static void unsafe_transparent_throughput_file_request() // .cf
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "file throughput request expects a file name"
 	    " as argument");
     skip_line();
@@ -9889,7 +9887,7 @@ static void unsafe_transparent_throughput_file_request() // .cf
 
 static void vjustify() // .vj
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "vertical adjustment request expects an"
 	    " argument");
     skip_line();
@@ -9909,7 +9907,7 @@ static void vjustify() // .vj
 
 static void transparent_throughput_file_request() // .trf
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "transparent file throughput request expects"
 	    " a file name as argument");
     skip_line();
@@ -10128,7 +10126,7 @@ static void do_macro_source(bool quietly)
 
 static void macro_source_request() // .mso
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "macro file sourcing request expects an"
 	    " argument");
     skip_line();
@@ -10141,7 +10139,7 @@ static void macro_source_request() // .mso
 // their nonexistence
 static void macro_source_quietly_request() // .msoquiet
 {
-  if (!has_arg(true /* peeking */)) {
+  if (!input_has_pending_argument(true /* peeking */)) {
     warning(WARN_MISSING, "quiet macro file sourcing request expects an"
 	    " argument");
     skip_line();
@@ -10551,7 +10549,7 @@ int main(int argc, char **argv)
 static void configure_desired_warnings_request() // .warn
 {
   int n;
-  if (has_arg() && read_integer(&n)) {
+  if (input_has_pending_argument() && read_integer(&n)) {
     if (n & ~WARN_MAX) {
       warning(WARN_RANGE, "warning set must be in range 0..%1, got %2",
 	      WARN_MAX, n);
@@ -11006,7 +11004,7 @@ static void read_drawing_command_color_arguments(token &start)
   if (col != 0 /* nullptr */)
     curenv->set_fill_color(col);
   while (tok != start) {
-    if (!has_arg()) {
+    if (!input_has_pending_argument()) {
       // token::description() writes to static, class-wide storage, so
       // we must allocate a copy of it before issuing the next
       // diagnostic.

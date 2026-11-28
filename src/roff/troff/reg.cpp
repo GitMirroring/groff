@@ -379,7 +379,7 @@ bool variable_reg::get_value(units *res)
 
 static void define_register_request() // .nr
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "register definition request expects"
 	    " arguments");
     skip_line();
@@ -395,7 +395,7 @@ static void define_register_request() // .nr
   units prev_value;
   if ((0 /* nullptr */ == r) || !r->get_value(&prev_value))
     prev_value = 0;
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "register definition request expects"
 	    " a numeric expression as second argument");
     skip_line();
@@ -410,12 +410,12 @@ static void define_register_request() // .nr
     }
     r->set_value(v);
     if (tok.is_space()) {
-      if (has_arg()
+      if (input_has_pending_argument()
 	  && read_measurement(&v,
 			      (unsigned char)('u'))) // TODO: grochar
 	r->set_increment(v);
     }
-    else if (has_arg() && !tok.is_tab())
+    else if (input_has_pending_argument() && !tok.is_tab())
       warning(WARN_SYNTAX, "expected end of line or an auto-increment"
 	      " argument in register definition request; got %1",
 	      tok.description());
@@ -489,7 +489,7 @@ reg *look_up_register(symbol nm, bool suppress_creation)
 
 static void assign_register_format_request() // .af
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "register interpolation format assignment"
 	    " request expects arguments");
     skip_line();
@@ -520,7 +520,7 @@ static void assign_register_format_request() // .af
 	   || (c == int('a'))
 	   || (c == int('A'))) // TODO: grochar * 4
     r->alter_format(c);
-  else if (!has_arg())
+  else if (!input_has_pending_argument())
     warning(WARN_MISSING, "register interpolation format assignment"
 	    " request register format as second argument");
   else
@@ -532,7 +532,7 @@ static void assign_register_format_request() // .af
 
 static void remove_register_request() // .rr
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "register removal request expects arguments");
     skip_line();
     return;
@@ -543,7 +543,7 @@ static void remove_register_request() // .rr
       skip_rest_of_argument();
     else
       register_dictionary.remove(s);
-    if (!has_arg())
+    if (!input_has_pending_argument())
       break;
   }
   skip_line();
@@ -551,7 +551,7 @@ static void remove_register_request() // .rr
 
 static void alias_register_request() // .aln
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "register aliasing request expects"
 	    " arguments");
     skip_line();
@@ -559,7 +559,7 @@ static void alias_register_request() // .aln
   }
   symbol s1 = read_identifier();
   if (!s1.is_null()) {
-    if (!has_arg())
+    if (!input_has_pending_argument())
       warning(WARN_MISSING, "register aliasing request expects"
 	      " identifier of existing register as second argument");
     else {
@@ -575,14 +575,14 @@ static void alias_register_request() // .aln
 
 static void rename_register_request() // .rnn
 {
-  if (!has_arg()) {
+  if (!input_has_pending_argument()) {
     warning(WARN_MISSING, "register renaming request expects"
 	    " arguments");
     skip_line();
     return;
   }
   symbol s1 = read_identifier();
-  if (!has_arg())
+  if (!input_has_pending_argument())
     warning(WARN_MISSING, "register renaming request expects new"
 	    " identifier as second argument");
   else if (!s1.is_null()) {
@@ -625,7 +625,7 @@ static void print_register_request() // .pnr
 {
   reg *r;
   symbol identifier;
-  if (has_arg()) {
+  if (input_has_pending_argument()) {
     do {
       identifier = read_identifier();
       if (identifier.is_null()) {
@@ -635,7 +635,7 @@ static void print_register_request() // .pnr
       r = look_up_register(identifier, true /* suppress creation */);
       if (r != 0 /* nullptr */)
 	dump_register(&identifier, r);
-    } while (has_arg());
+    } while (input_has_pending_argument());
   }
   else {
     object_dictionary_iterator iter(register_dictionary);
