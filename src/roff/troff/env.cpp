@@ -4168,25 +4168,25 @@ static void remove_hyphenation_exception_words_request() // .rhw
   }
   if (input_has_pending_argument()) {
     do {
-    // C++11: constexpr
-    static const size_t readbufsz = WORD_MAX;
-    // C++03: char readbuf[readbufsz]();
-    unsigned char readbuf[readbufsz];
-    if (read_hyphenation_exception_word(readbuf)) {
-      // See above regarding "slovenly typing" and Savannah #68230.
-      char *rbuf = reinterpret_cast<char *>(readbuf);
-      unsigned char *breakpoints
-	= static_cast<unsigned char *>(
-	  current_language->exceptions.lookup(rbuf));
-      if (breakpoints != 0 /* nullptr */)
-	current_language->exceptions.remove(rbuf);
-    }
+      // C++11: constexpr
+      static const size_t readbufsz = WORD_MAX;
+      // C++03: char readbuf[readbufsz]();
+      unsigned char readbuf[readbufsz];
+      if (read_hyphenation_exception_word(readbuf)) {
+	// See above regarding "slovenly typing" and Savannah #68230.
+	char *rbuf = reinterpret_cast<char *>(readbuf);
+	unsigned char *breakpoints
+	  = static_cast<unsigned char *>(
+	    current_language->exceptions.lookup(rbuf));
+	if (breakpoints != 0 /* nullptr */)
+	  current_language->exceptions.remove(rbuf);
+      }
     } while (input_has_pending_argument());
   }
   else {
-  dictionary_iterator iter(current_language->exceptions);
-  symbol entry;
-  unsigned char *breakpoints = 0 /* nullptr */;
+    dictionary_iterator iter(current_language->exceptions);
+    symbol entry;
+    unsigned char *breakpoints = 0 /* nullptr */;
     while (iter.get(&entry, 0 /* nullptr */)) {
       assert(!entry.is_null());
       // The exception word symbol's contents contains a space if it's
@@ -4195,7 +4195,7 @@ static void remove_hyphenation_exception_words_request() // .rhw
       // similar, and using a `struct` with a string and a `bool` in it
       // as the values.
       if (!entry.contains(' ')) {
-        breakpoints = static_cast<unsigned char *>(
+	breakpoints = static_cast<unsigned char *>(
 	    current_language->exceptions.remove(entry.contents()));
 	assert(breakpoints != 0 /* nullptr */);
 	delete[] breakpoints;
