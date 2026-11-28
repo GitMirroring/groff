@@ -1287,7 +1287,7 @@ static bool read_any_character() {
 // macro definitions (including `.ig`nored pseudomacros) and one for
 // everything else (string definitions, `\!` transparent throughput, and
 // terminal messages `tm` and `ab`).  The difference is that in macro
-// definitions, brace escape sequences not discarded.
+// definitions, brace escape sequences are not discarded.
 //
 // XXX: This is one of the places where the rubber meets the road in the
 // "migrate GNU troff from reading unsigned chars to UTF-8" project,
@@ -1306,7 +1306,7 @@ static bool read_any_character() {
 // library) has to communicate error information up to the application.
 //
 // Due to the variety of exceptional conditions, we might want to throw
-// and catch exceptions instead.
+// and catch C++ exceptions instead.
 //
 // Another place (_the_ other place?) is of course reading an input
 // character _not_ in copy mode--in interpretation mode, if you will.
