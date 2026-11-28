@@ -4166,7 +4166,8 @@ static void remove_hyphenation_exception_words_request() // .rhw
     skip_line();
     return;
   }
-  while (input_has_pending_argument()) {
+  if (input_has_pending_argument()) {
+    do {
     // C++11: constexpr
     static const size_t readbufsz = WORD_MAX;
     // C++03: char readbuf[readbufsz]();
@@ -4180,15 +4181,12 @@ static void remove_hyphenation_exception_words_request() // .rhw
       if (breakpoints != 0 /* nullptr */)
 	current_language->exceptions.remove(rbuf);
     }
-    if (!input_has_pending_argument()) {
-      skip_line();
-      return;
-    }
+    } while (input_has_pending_argument());
   }
+  else {
   dictionary_iterator iter(current_language->exceptions);
   symbol entry;
   unsigned char *breakpoints = 0 /* nullptr */;
-  if (!input_has_pending_argument()) {
     while (iter.get(&entry, 0 /* nullptr */)) {
       assert(!entry.is_null());
       // The exception word symbol's contents contains a space if it's
