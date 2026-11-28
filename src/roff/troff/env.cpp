@@ -4226,22 +4226,20 @@ static void print_hyphenation_exception_words_request() // .phw
   (void) memset(outputbuf, '\0', outputbuflen);
   if (input_has_pending_argument()) {
     do {
-      // C++11: constexpr
-      static const size_t readbufsz = WORD_MAX;
-      // C++03: char readbuf[readbufsz]();
-      unsigned char readbuf[readbufsz];
-      if (read_hyphenation_exception_word(readbuf)) {
+      // C++03: char wordbuf[wordbuflen]();
+      unsigned char wordbuf[wordbuflen];
+      if (read_hyphenation_exception_word(wordbuf)) {
 	// See above regarding "slovenly typing" and Savannah #68230.
-	char *rbuf = reinterpret_cast<char *>(readbuf);
+	char *wbuf = reinterpret_cast<char *>(wordbuf);
 	unsigned char *bp
 	  = static_cast<unsigned char *>(
-	    current_language->exceptions.lookup(rbuf));
+	    current_language->exceptions.lookup(wbuf));
 	if (bp != 0 /* nullptr */) {
 	  size_t r = 0;
 	  // Array indices are 0-based; breakpoints are 1-based,
 	  // occurring after the nth letter of a word.
 	  size_t w = 1;
-	  unsigned char ch = readbuf[r++];
+	  unsigned char ch = wordbuf[r++];
 	  outputbuf[0] = '#'; // Make a screw-up more obvious.
 	  while (ch != 0U) {
 	    if (ch != '-') {
@@ -4252,7 +4250,7 @@ static void print_hyphenation_exception_words_request() // .phw
 	      }
 	      w++;
 	    }
-	    ch = readbuf[r++];
+	    ch = wordbuf[r++];
 	  }
 	  outputbuf[w] = '\0';
 	  errprint("%1\n", &outputbuf[1]); // Don't print initial '#'.
