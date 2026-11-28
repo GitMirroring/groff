@@ -1,5 +1,11 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* m4/groff.m4 (GROFF_MAKE_SHORT_VERSION): Restrict
+	`SHORT_VERSION` to sequences of decimal digits separated by
+	dots, not simply word-constituent characters.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp
 	(print_hyphenation_exception_words_request): Size `outputbuflen`
 	adequately to house a hyphenation word of maximal

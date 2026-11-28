@@ -527,7 +527,7 @@ endif
 # REVISION is the full revision given by git-version-gen, which can
 # have non-alphanumeric symbols.
 #
-# Also see configure.ac for the related SHORT_VERSION macro.
+# configure.ac expands the related GROFF_MAKE_SHORT_VERSION macro.
 
 MAJOR_VERSION = `echo $(VERSION) | cut -d . -f 1`
 MINOR_VERSION = `echo $(VERSION) | cut -d . -f 2`

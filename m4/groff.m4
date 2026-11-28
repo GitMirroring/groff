@@ -27,7 +27,9 @@
 # MAJOR_VERSION and MINOR_VERSION, respectively.
 AC_DEFUN([GROFF_MAKE_SHORT_VERSION], [
   AC_SUBST([SHORT_VERSION],
-	   m4_bregexp(AC_PACKAGE_VERSION,[^\(\w+\.\w+\.\w+\).*$],[\1]))
+	   m4_bregexp(AC_PACKAGE_VERSION,
+		     [^\([0-9]+\.[0-9]+\.[0-9]+\)],[\1]))
+
 ])
 
 # Verify that the package versioning scheme is useful; GNU troff
