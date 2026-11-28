@@ -4220,10 +4220,10 @@ static void print_hyphenation_exception_words_request() // .phw
   // character in a word except the last.  The word may have a trailing
   // space; see `hyphen_trie::interpret_patterns_file()`.
   // C++11: constexpr
-  static const size_t bufsz = WORD_MAX * 2;
-  // C++03: char wordbuf[bufsz]();
-  char wordbuf[bufsz]; // We need to `errprint()` it, so not `unsigned`.
-  (void) memset(wordbuf, '\0', bufsz);
+  static const size_t outputbuflen = WORD_MAX * 2;
+  // C++03: char outputbuf[outputbuflen]();
+  char outputbuf[outputbuflen]; // `errprint()`able , so not `unsigned`
+  (void) memset(outputbuf, '\0', outputbuflen);
   if (input_has_pending_argument()) {
     do {
       // C++11: constexpr
@@ -4242,20 +4242,20 @@ static void print_hyphenation_exception_words_request() // .phw
 	  // occurring after the nth letter of a word.
 	  size_t w = 1;
 	  unsigned char ch = readbuf[r++];
-	  wordbuf[0] = '#'; // Make a screw-up more obvious.
+	  outputbuf[0] = '#'; // Make a screw-up more obvious.
 	  while (ch != 0U) {
 	    if (ch != '-') {
-	      wordbuf[w] = ch;
+	      outputbuf[w] = ch;
 	      if (r == *bp) {
-		wordbuf[++w] = '-';
+		outputbuf[++w] = '-';
 		bp++;
 	      }
 	      w++;
 	    }
 	    ch = readbuf[r++];
 	  }
-	  wordbuf[w] = '\0';
-	  errprint("%1\n", &wordbuf[1]); // Don't print the initial '#'.
+	  outputbuf[w] = '\0';
+	  errprint("%1\n", &outputbuf[1]); // Don't print initial '#'.
 	  fflush(stderr);
 	  assert(0U == *bp);
 	}
@@ -4269,7 +4269,7 @@ static void print_hyphenation_exception_words_request() // .phw
       assert(!entry.is_null());
       assert(hypoint != 0 /* nullptr */);
       string word = entry.contents();
-      (void) memset(wordbuf, '\0', bufsz);
+      (void) memset(outputbuf, '\0', outputbuflen);
       size_t len = word.length();
       // It should be impossible by any means to populate the
       // hyphenation exception word dictionary with an empty entry.
@@ -4278,20 +4278,20 @@ static void print_hyphenation_exception_words_request() // .phw
 	continue;
       if (0 == *hypoint) {
 	// `word` has no hyphenation points.
-	(void) strncpy(wordbuf, word.contents(), len);
-	wordbuf[len] = '\0'; // `wordbuf` is guaranteed to be > len long
+	(void) strncpy(outputbuf, word.contents(), len);
+	outputbuf[len] = '\0'; // guaranteed to be > len long
       }
       else {
 	size_t i = 0, j = 0;
 	while (i < len) {
 	  if ((hypoint != 0 /* nullptr */) && (*hypoint == i)) {
-	    wordbuf[j++] = '-';
+	    outputbuf[j++] = '-';
 	    hypoint++;
 	  }
-	  wordbuf[j++] = word[i++];
+	  outputbuf[j++] = word[i++];
 	}
       }
-      errprint("%1", wordbuf);
+      errprint("%1", outputbuf);
       // The exception word symbol's `contents` ends with a space if
       // it's _not_ user-defined.  See
       // `remove_hyphenation_exception_words_request()` above.

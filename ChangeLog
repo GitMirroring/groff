@@ -1,5 +1,12 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp
+	(print_hyphenation_exception_words_request): Trivially refactor.
+	Rename locals `bufsz` to `outputbuflen`, and `wordbuf` to
+	`outputbuf`.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Regression-test a memory leak in troff's
 	`add_hyphenation_exception_words_request()`.
 
