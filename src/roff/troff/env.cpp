@@ -4206,7 +4206,7 @@ static void remove_hyphenation_exception_words_request() // .rhw
   skip_line();
 }
 
-static void print_hyphenation_exceptions_request() // .phw
+static void print_hyphenation_exception_words_request() // .phw
 {
   if (0 /* nullptr */ == current_language) {
     skip_line();
@@ -5007,7 +5007,7 @@ void init_hyphenation_pattern_requests()
   init_request("hpf", load_hyphenation_patterns_from_file_request);
   init_request("hpfa", append_hyphenation_patterns_from_file_request);
   init_request("hw", add_hyphenation_exception_words_request);
-  init_request("phw", print_hyphenation_exceptions_request);
+  init_request("phw", print_hyphenation_exception_words_request);
   init_request("rhw", remove_hyphenation_exception_words_request);
 }
 
