@@ -818,6 +818,65 @@ void input_stack::push(input_iterator *in)
 #endif
 }
 
+// Indicate whether an argument lies ahead, _after at least one space_,
+// on the current line in the input stream.  This function is therefore
+// not appropriate for use when handling requests or escape sequences
+// that don't use space to separate their arguments, as with `.rchar
+// a\[foobar]b` or `\o'^e'`.
+//
+// Specify `peeking` if request reads the next argument in copy mode,
+// or otherwise must interpret it specially, as when reading a
+// conditional expression (`if`, `ie`, `while`), or expecting a
+// delimited argument (`tl`).
+//
+// Note: Do not call this function repeatedly without doing something to
+// advance the input stream cursor (such as calling `read_identifier()`)
+// beforehand.  If the current token is not a space, an argument does
+// not "lie ahead", and the request handler's logic may fail.
+//
+// Note 2: The caller _still_ must check for a null pointer after
+// calling `read_rest_of_line_as_argument()`, because the rest of the
+// line may consist of an empty string interpolation.  Consider:
+//   .ds fn \" empty
+//   .so \*[fn]
+// Why is this not true of other lexical consumption functions, like
+// `read_identifier()` or `read_long_identifier()`?  Because they bound
+// their reads by the input line's spaces, not (just) its terminating
+// newline.  Consider:
+//   .ds colorname \" empty
+//   .defcolor \*[colorname] gray 0.5f
+// After string interpolation, this reads like:
+//   .defcolor   gray 0.5f
+// ...so the color name is "gray" and the request handler rejects "0.5f"
+// as an invalid color space.  Another reason is that
+// `read_identifier()` and similar functions return a class object, like
+// `symbol`, which has state beyond string contents, and member
+// functions like `is_null()` and `is_empty()` which can be used to
+// determine whether a valid object was returned.  With C strings, all
+// we have are null pointer checks.
+bool input_has_pending_argument(bool peeking)
+{
+  if (!tok.is_space())
+    return false;
+  if (peeking) {
+    int c;
+    for (;;) {
+      c = input_stack::peek();
+      if (' ' == c)
+	(void) read_character_in_copy_mode(0 /* nullptr */);
+      else
+	break;
+    }
+    // Note: Keep this list of lexemes in sync with their
+    // tokenized counterparts in token.h:token::is_terminator().
+    return !(('\n' == c) || (ESCAPE_RIGHT_BRACE == c) || (EOF == c));
+  }
+  else {
+    tok.skip_spaces();
+    return !tok.is_terminator();
+  }
+}
+
 statem *get_diversion_state()
 {
   return input_stack::get_diversion_state();
@@ -2251,65 +2310,6 @@ void token::diagnose_non_character()
   if (!is_newline() && !is_eof() && !is_right_brace() && !is_tab())
     error("expected ordinary, special, or indexed character, got %1;"
 	  " ignoring", description());
-}
-
-// Indicate whether an argument lies ahead, _after at least one space_,
-// on the current line in the input stream.  This function is therefore
-// not appropriate for use when handling requests or escape sequences
-// that don't use space to separate their arguments, as with `.rchar
-// a\[foobar]b` or `\o'^e'`.
-//
-// Specify `peeking` if request reads the next argument in copy mode,
-// or otherwise must interpret it specially, as when reading a
-// conditional expression (`if`, `ie`, `while`), or expecting a
-// delimited argument (`tl`).
-//
-// Note: Do not call this function repeatedly without doing something to
-// advance the input stream cursor (such as calling `read_identifier()`)
-// beforehand.  If the current token is not a space, an argument does
-// not "lie ahead", and the request handler's logic may fail.
-//
-// Note 2: The caller _still_ must check for a null pointer after
-// calling `read_rest_of_line_as_argument()`, because the rest of the
-// line may consist of an empty string interpolation.  Consider:
-//   .ds fn \" empty
-//   .so \*[fn]
-// Why is this not true of other lexical consumption functions, like
-// `read_identifier()` or `read_long_identifier()`?  Because they bound
-// their reads by the input line's spaces, not (just) its terminating
-// newline.  Consider:
-//   .ds colorname \" empty
-//   .defcolor \*[colorname] gray 0.5f
-// After string interpolation, this reads like:
-//   .defcolor   gray 0.5f
-// ...so the color name is "gray" and the request handler rejects "0.5f"
-// as an invalid color space.  Another reason is that
-// `read_identifier()` and similar functions return a class object, like
-// `symbol`, which has state beyond string contents, and member
-// functions like `is_null()` and `is_empty()` which can be used to
-// determine whether a valid object was returned.  With C strings, all
-// we have are null pointer checks.
-bool input_has_pending_argument(bool peeking)
-{
-  if (!tok.is_space())
-    return false;
-  if (peeking) {
-    int c;
-    for (;;) {
-      c = input_stack::peek();
-      if (' ' == c)
-	(void) read_character_in_copy_mode(0 /* nullptr */);
-      else
-	break;
-    }
-    // Note: Keep this list of lexemes in sync with their
-    // tokenized counterparts in token.h:token::is_terminator().
-    return !(('\n' == c) || (ESCAPE_RIGHT_BRACE == c) || (EOF == c));
-  }
-  else {
-    tok.skip_spaces();
-    return !tok.is_terminator();
-  }
 }
 
 void token::make_space()
