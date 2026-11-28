@@ -1,0 +1,5 @@
+% Provoke a memory leak in `hyphen_trie::insert_hyphenation()`.
+\hyphenation{
+ta-ble}
+\hyphenation{
+tab-le}

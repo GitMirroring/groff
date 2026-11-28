@@ -1,0 +1,6 @@
+leak:_sub_I_65535_0.0
+leak:macro_iterator::get_arg
+leak:font::load_desc
+leak:font::load_font
+leak:read_rest_of_line_as_argument
+leak:file_iterator::file_iterator

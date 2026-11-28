@@ -1,5 +1,18 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Regression-test a memory leak in troff's
+	`hyphen_trie::insert_hyphenation()`.
+
+	* src/roff/groff/tests/leak-hyphenation-pattern-file-reader.sh:
+	* src/roff/groff/tests/artifacts/clobberific-hyphen.en: New
+	files; do it.
+	* src/roff/groff/tests/artifacts/groff.lsan: New file suppresses
+	complaints about leaks we haven't fixed yet.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run tests.
+	Update `EXTRA_DIST` to ship new artifacts.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[troff]: Trivially refactor.
 
 	* src/roff/troff/token.h: Rename `has_arg()` to
