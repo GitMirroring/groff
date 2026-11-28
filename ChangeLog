@@ -1,5 +1,13 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Regression-test Savannah #68908.
+
+	* src/roff/groff/tests/version-registers-contain-only-digits.sh:
+	New file; do it.
+	* src/roff/groff/groff.am Update `groff_TESTS` to run test.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* m4/groff.m4 (GROFF_MAKE_SHORT_VERSION): Restrict
 	`SHORT_VERSION` to sequences of decimal digits separated by
 	dots, not simply word-constituent characters.
