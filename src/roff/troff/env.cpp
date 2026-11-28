@@ -4227,79 +4227,79 @@ static void print_hyphenation_exceptions_request() // .phw
   (void) memset(wordbuf, '\0', bufsz);
   if (input_has_pending_argument()) {
     do {
-    // C++11: constexpr
-    static const size_t readbufsz = WORD_MAX;
-    // C++03: char readbuf[readbufsz]();
-    unsigned char readbuf[readbufsz];
-    if (read_hyphenation_exception_word(readbuf)) {
-      // See above regarding "slovenly typing" and Savannah #68230.
-      char *rbuf = reinterpret_cast<char *>(readbuf);
-      unsigned char *bp
-	= static_cast<unsigned char *>(
-	  current_language->exceptions.lookup(rbuf));
-      if (bp != 0 /* nullptr */) {
-	size_t r = 0;
-	// Array indices are 0-based; breakpoints are 1-based, occurring
-	// after the nth letter of a word.
-	size_t w = 1;
-	unsigned char ch = readbuf[r++];
-	wordbuf[0] = '#'; // Make a screw-up more obvious.
-	while (ch != 0U) {
-	  if (ch != '-') {
-	    wordbuf[w] = ch;
-	    if (r == *bp) {
-	      wordbuf[++w] = '-';
-	      bp++;
+      // C++11: constexpr
+      static const size_t readbufsz = WORD_MAX;
+      // C++03: char readbuf[readbufsz]();
+      unsigned char readbuf[readbufsz];
+      if (read_hyphenation_exception_word(readbuf)) {
+	// See above regarding "slovenly typing" and Savannah #68230.
+	char *rbuf = reinterpret_cast<char *>(readbuf);
+	unsigned char *bp
+	  = static_cast<unsigned char *>(
+	    current_language->exceptions.lookup(rbuf));
+	if (bp != 0 /* nullptr */) {
+	  size_t r = 0;
+	  // Array indices are 0-based; breakpoints are 1-based,
+	  // occurring after the nth letter of a word.
+	  size_t w = 1;
+	  unsigned char ch = readbuf[r++];
+	  wordbuf[0] = '#'; // Make a screw-up more obvious.
+	  while (ch != 0U) {
+	    if (ch != '-') {
+	      wordbuf[w] = ch;
+	      if (r == *bp) {
+		wordbuf[++w] = '-';
+		bp++;
+	      }
+	      w++;
 	    }
-	    w++;
+	    ch = readbuf[r++];
 	  }
-	  ch = readbuf[r++];
+	  wordbuf[w] = '\0';
+	  errprint("%1\n", &wordbuf[1]); // Don't print the initial '#'.
+	  fflush(stderr);
+	  assert(0U == *bp);
 	}
-	wordbuf[w] = '\0';
-	errprint("%1\n", &wordbuf[1]); // Don't print the initial '#'.
-	fflush(stderr);
-	assert(0U == *bp);
       }
-    }
     } while (input_has_pending_argument());
   }
   else {
-  // We must use the nuclear `reinterpret_cast` operator because GNU
-  // troff's dictionary types use a pre-STL approach to containers.
-  while (iter.get(&entry, reinterpret_cast<void **>(&hypoint))) {
-    assert(!entry.is_null());
-    assert(hypoint != 0 /* nullptr */);
-    string word = entry.contents();
-    (void) memset(wordbuf, '\0', bufsz);
-    size_t len = word.length();
-    // It should be impossible by any means to populate the hyphenation
-    // exception word dictionary with an empty entry.
-    assert(len > 0);
-    if (0 == len) // NDEBUG
-      continue;
-    if (0 == *hypoint) {
-      // `word` has no hyphenation points.
-      (void) strncpy(wordbuf, word.contents(), len);
-      wordbuf[len] = '\0'; // `wordbuf` is _guaranteed_ to be > len long
-    }
-    else {
-      size_t i = 0, j = 0;
-      while (i < len) {
-	if ((hypoint != 0 /* nullptr */) && (*hypoint == i)) {
-	  wordbuf[j++] = '-';
-	  hypoint++;
-	}
-	wordbuf[j++] = word[i++];
+    // We must use the nuclear `reinterpret_cast` operator because GNU
+    // troff's dictionary types use a pre-STL approach to containers.
+    while (iter.get(&entry, reinterpret_cast<void **>(&hypoint))) {
+      assert(!entry.is_null());
+      assert(hypoint != 0 /* nullptr */);
+      string word = entry.contents();
+      (void) memset(wordbuf, '\0', bufsz);
+      size_t len = word.length();
+      // It should be impossible by any means to populate the
+      // hyphenation exception word dictionary with an empty entry.
+      assert(len > 0);
+      if (0 == len) // NDEBUG
+	continue;
+      if (0 == *hypoint) {
+	// `word` has no hyphenation points.
+	(void) strncpy(wordbuf, word.contents(), len);
+	wordbuf[len] = '\0'; // `wordbuf` is guaranteed to be > len long
       }
+      else {
+	size_t i = 0, j = 0;
+	while (i < len) {
+	  if ((hypoint != 0 /* nullptr */) && (*hypoint == i)) {
+	    wordbuf[j++] = '-';
+	    hypoint++;
+	  }
+	  wordbuf[j++] = word[i++];
+	}
+      }
+      errprint("%1", wordbuf);
+      // The exception word symbol's `contents` ends with a space if
+      // it's _not_ user-defined.  See
+      // `remove_hyphenation_exception_words_request()` above.
+      if (word[len - 1] == ' ')
+	errprint("\t*");
+      errprint("\n");
     }
-    errprint("%1", wordbuf);
-    // The exception word symbol's `contents` ends with a space if it's
-    // _not_ user-defined.  See
-    // `remove_hyphenation_exception_words_request()` above.
-    if (word[len - 1] == ' ')
-      errprint("\t*");
-    errprint("\n");
-  }
   }
   fflush(stderr);
   skip_line();
