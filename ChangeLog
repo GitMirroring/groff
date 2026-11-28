@@ -1,5 +1,11 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (print_hyphenation_exceptions_request):
+	Slightly refactor.  Use otherwise predominant idiom for handling
+	requests that optionally accept arguments.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp
 	(remove_hyphenation_exception_words_request): Trivially
 	refactor.  Rename local variable `word` to `breakpoints`, since

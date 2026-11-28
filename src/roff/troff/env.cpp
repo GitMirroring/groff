@@ -4225,7 +4225,8 @@ static void print_hyphenation_exceptions_request() // .phw
   // C++03: char wordbuf[bufsz]();
   char wordbuf[bufsz]; // We need to `errprint()` it, so not `unsigned`.
   (void) memset(wordbuf, '\0', bufsz);
-  while (input_has_pending_argument()) {
+  if (input_has_pending_argument()) {
+    do {
     // C++11: constexpr
     static const size_t readbufsz = WORD_MAX;
     // C++03: char readbuf[readbufsz]();
@@ -4260,11 +4261,9 @@ static void print_hyphenation_exceptions_request() // .phw
 	assert(0U == *bp);
       }
     }
-    if (!input_has_pending_argument()) {
-      skip_line();
-      return;
-    }
+    } while (input_has_pending_argument());
   }
+  else {
   // We must use the nuclear `reinterpret_cast` operator because GNU
   // troff's dictionary types use a pre-STL approach to containers.
   while (iter.get(&entry, reinterpret_cast<void **>(&hypoint))) {
@@ -4300,6 +4299,7 @@ static void print_hyphenation_exceptions_request() // .phw
     if (word[len - 1] == ' ')
       errprint("\t*");
     errprint("\n");
+  }
   }
   fflush(stderr);
   skip_line();
