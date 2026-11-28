@@ -10,6 +10,17 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/roff/troff/env.cpp
+	(remove_hyphenation_exception_words_request): Fix memory leak.
+	Delete the `breakpoints` array after processing each hyphenation
+	exception word argument just as we do when given no arguments
+	and remove all such words.
+
+	Continues the long process of fixing Savannah #66672.  This leak
+	was introduced by me in commit f21b40dafc, 16 April.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/troff/env.cpp
 	(remove_hyphenation_exception_words_request): Trivially
 	refactor.  Rename local `readbuf` to `wordbuf`, and size it
 	using the file global `wordbuflen`, already used by the `hw`

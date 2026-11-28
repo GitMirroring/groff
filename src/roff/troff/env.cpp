@@ -4176,8 +4176,11 @@ static void remove_hyphenation_exception_words_request() // .rhw
 	unsigned char *breakpoints
 	  = static_cast<unsigned char *>(
 	    current_language->exceptions.lookup(wbuf));
-	if (breakpoints != 0 /* nullptr */)
+	if (breakpoints != 0 /* nullptr */) {
 	  current_language->exceptions.remove(wbuf);
+	  delete[] breakpoints;
+	  breakpoints = 0 /* nullptr */;
+	}
       }
     } while (input_has_pending_argument());
   }
