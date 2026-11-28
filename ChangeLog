@@ -1,5 +1,10 @@
 2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/input.cpp (read_drawing_command): Fix code
+	style nit.  Parenthesize formally complex expression.
+
+2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (read_hyphenation_exception_word):
 	Slightly refactor.  Migrate termination condition of `do` loop
 	to use the relatively new `token::is_terminator()` member

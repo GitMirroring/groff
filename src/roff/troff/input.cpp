@@ -10916,7 +10916,7 @@ static node *read_drawing_command() // \D
 	}
 	tok.skip_spaces();
       }
-      while (tok != start_token && !tok.is_terminator())
+      while ((tok != start_token) && !tok.is_terminator())
 	tok.next();
       if (!had_error) {
 	switch (type) {
