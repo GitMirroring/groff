@@ -1,5 +1,13 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Regression-test Savannah #68973.
+
+	* src/roff/groff/tests/\
+	phw-request-handles-lengthy-exception-word.sh: New file; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run test.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp
 	(print_hyphenation_exception_words_request): Trivially
 	refactor.  Rename local `readbuf` to `wordbuf`, and size it

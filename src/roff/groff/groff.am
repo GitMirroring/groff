@@ -171,6 +171,7 @@ groff_TESTS = \
   src/roff/groff/tests/pfp-request-works.sh \
   src/roff/groff/tests/pft-request-works.sh \
   src/roff/groff/tests/pftr-request-works.sh \
+  src/roff/groff/tests/phw-request-handles-lengthy-exception-word.sh \
   src/roff/groff/tests/phw-request-skips-line-if-no-hyph-lang.sh \
   src/roff/groff/tests/phw-request-works.sh \
   src/roff/groff/tests/pi-request-works.sh \
