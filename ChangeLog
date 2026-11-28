@@ -1,5 +1,13 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp
+	(remove_hyphenation_exception_words_request): Trivially
+	refactor.  Rename local variable `word` to `breakpoints`, since
+	it represents a vector of hyphenation breakpoint locations, not
+	a natural language word.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (hyphen_trie::insert_hyphenation): Fix
 	memory leak caused by inverted null pointer check.  Occurs when
 	multiple different hyphenation patterns are given for the same
