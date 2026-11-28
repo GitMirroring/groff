@@ -1,3 +1,16 @@
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	* src/roff/troff/input.cpp: Slightly refactor to increase
+	parallelism of logic implementing delimited escape sequence
+	handlers.
+	(do_overstrike, do_bracket, do_zero_width_output): Declare
+	`node` objects later, after input sanity checking and close to
+	where they're actually needed.
+	(do_overstrike): Shift collection of `start_level` (the
+	"nesting depth of escape sequence interpolations", per section
+	"Delimiters" in our Texinfo manual and in groff(7)) later,
+	closer to where it's actually needed.
+
 2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	* src/roff/troff/env.cpp (read_hyphenation_exception_word): Fix

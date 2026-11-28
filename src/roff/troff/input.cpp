@@ -1804,8 +1804,6 @@ static void print_color_request() // .pcolor
 
 node *do_overstrike() // \o
 {
-  overstrike_node *osnode = new overstrike_node;
-  int start_level = input_stack::get_level();
   token start_token;
   start_token.next();
   if (!want_att_compat && !start_token.is_usable_as_delimiter())
@@ -1818,7 +1816,6 @@ node *do_overstrike() // \o
     warning(WARN_DELIM, "overstriking escape sequence"
 	    " does not accept %1 as a delimiter",
 	    start_token.description());
-    delete osnode;
     return 0 /* nullptr */;
   }
   // TODO: groff 1.24.0 release + 2 years?
@@ -1828,6 +1825,8 @@ node *do_overstrike() // \o
     return 0 /* nullptr */;
   }
 #endif
+  int start_level = input_stack::get_level();
+  overstrike_node *osnode = new overstrike_node;
   for (;;) {
     tok.next();
     // TODO: Simplify to the following when `TODO` above is done.
@@ -1875,7 +1874,6 @@ node *do_overstrike() // \o
 
 static node *do_bracket() // \b
 {
-  bracket_node *bracketnode = new bracket_node;
   token start_token;
   start_token.next();
   if (!want_att_compat && !start_token.is_usable_as_delimiter())
@@ -1888,7 +1886,6 @@ static node *do_bracket() // \b
     warning(WARN_DELIM, "bracket-building escape sequence"
 	    " does not accept %1 as a delimiter",
 	    start_token.description());
-    delete bracketnode;
     return 0 /* nullptr */;
   }
   // TODO: groff 1.24.0 release + 2 years?
@@ -1899,6 +1896,7 @@ static node *do_bracket() // \b
   }
 #endif
   int start_level = input_stack::get_level();
+  bracket_node *bracketnode = new bracket_node;
   for (;;) {
     tok.next();
     // TODO: Simplify to the following when `TODO` above is done.
@@ -2077,8 +2075,6 @@ static node *do_zero_width_output()
 
 static node *do_zero_width_output() // \Z
 {
-  node *rev = new dummy_node;
-  node *n = 0 /* nullptr */;
   token start_token;
   start_token.next();
   if (!want_att_compat && !start_token.is_usable_as_delimiter())
@@ -2101,6 +2097,8 @@ static node *do_zero_width_output() // \Z
   }
 #endif
   int start_level = input_stack::get_level();
+  node *rev = new dummy_node;
+  node *n = 0 /* nullptr */;
   for (;;) {
     tok.next();
     // TODO: Simplify to the following when `TODO` above is done.
