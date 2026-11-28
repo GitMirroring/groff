@@ -1,5 +1,15 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (hyphen_trie::insert_hyphenation): Fix
+	memory leak caused by inverted null pointer check.  Occurs when
+	multiple different hyphenation patterns are given for the same
+	word.
+
+	Continues the long process of fixing Savannah #66672.  This leak
+	was introduced by me in commit e16c40640d, 2024-08-15.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Regression-test a memory leak in troff's
 	`hyphen_trie::insert_hyphenation()`.
 

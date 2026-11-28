@@ -4422,7 +4422,7 @@ void hyphen_trie::insert_hyphenation(dictionary *ex, const char *pat,
     (void) memset(tem, 0, ((npos + 1) * sizeof(unsigned char)));
     memcpy(tem, pos, npos + 1);
     tem = static_cast<unsigned char *>(ex->lookup(symbol(buf), tem));
-    if (0 /* nullptr */ == tem)
+    if (tem != 0 /* nullptr */)
       delete[] tem;
   }
 }
