@@ -1,5 +1,15 @@
 2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/input.cpp (skip_rest_of_argument): Refactor to
+	simplify.  Strengthen part of our conditional operating on the
+	current token on the input stream from `!is_newline()` to
+	`!is_terminator()`, scooping right-brace escape sequences, which
+	now no longer count as "the rest of the argument", but
+	terminators thereof.  This change also relieves us of special
+	EOF handling.
+
+2026-11-27  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/input.cpp (read_drawing_command): Fix code
 	style nit.  Parenthesize formally complex expression.
 
