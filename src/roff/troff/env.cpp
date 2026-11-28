@@ -4217,10 +4217,11 @@ static void print_hyphenation_exception_words_request() // .phw
   symbol entry;
   unsigned char *hypoint;
   // Pathologically, we could have a hyphenation point after every
-  // character in a word except the last.  The word may have a trailing
-  // space; see `hyphen_trie::interpret_patterns_file()`.
+  // character in a word except the last.
   // C++11: constexpr
-  static const size_t outputbuflen = WORD_MAX * 2;
+  static const size_t outputbuflen = (WORD_MAX * 2)
+				     + 1 /* leading '#' (see below) */
+				     + 1 /* '\0' */;
   // C++03: char outputbuf[outputbuflen]();
   char outputbuf[outputbuflen]; // `errprint()`able , so not `unsigned`
   (void) memset(outputbuf, '\0', outputbuflen);

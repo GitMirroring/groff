@@ -1,5 +1,17 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp
+	(print_hyphenation_exception_words_request): Size `outputbuflen`
+	adequately to house a hyphenation word of maximal
+	characteristics: of `WORD_MAX` length with a hyphenation break
+	after every character.
+
+	Fixes <https://savannah.gnu.org/bugs/?68973>.  Problem
+	introduced by me with `phw` argument handling in commit
+	89373c759b, 12 April.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Regression-test Savannah #68973.
 
 	* src/roff/groff/tests/\
