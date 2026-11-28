@@ -1,5 +1,16 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/input.cpp (has_arg): Make a right-brace escape
+	sequence foreclose detection of an argument pending on the input
+	line.  Return `false` if the next character is an encoded right
+	brace escape sequence when "peeking" at the input stream.  When
+	not peeking, simply return the logical inverse of
+	`token::is_terminator()` on the next token.  Together, these
+	mean that this function now regards a right-brace escape
+	sequence as treating an argument as "not pending".
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/input.cpp: Slightly refactor to increase
 	parallelism of logic implementing delimited escape sequence
 	handlers.

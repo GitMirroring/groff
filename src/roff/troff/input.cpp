@@ -2302,11 +2302,13 @@ bool has_arg(bool peeking)
       else
 	break;
     }
-    return !(('\n' == c) || (EOF == c));
+    // Note: Keep this list of lexemes in sync with their
+    // tokenized counterparts in token.h:token::is_terminator().
+    return !(('\n' == c) || (ESCAPE_RIGHT_BRACE == c) || (EOF == c));
   }
   else {
     tok.skip_spaces();
-    return !(tok.is_newline() || tok.is_eof());
+    return !tok.is_terminator();
   }
 }
 

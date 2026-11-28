@@ -312,6 +312,9 @@ inline bool token::is_terminator()
   //     instead of populating the string.
   // 2.  A space can populate string contents.
   // 3.  A tab can populate string contents.
+  //
+  // Note: Keep this list of tokens in sync with their lexical-analysis
+  // counterparts in input.cpp:input_has_pending_argument().
   return ((TOKEN_NEWLINE == type)
 	  || (TOKEN_EOF == type)
 	  || (TOKEN_RIGHT_BRACE == type));
