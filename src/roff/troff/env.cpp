@@ -4168,18 +4168,16 @@ static void remove_hyphenation_exception_words_request() // .rhw
   }
   if (input_has_pending_argument()) {
     do {
-      // C++11: constexpr
-      static const size_t readbufsz = WORD_MAX;
-      // C++03: char readbuf[readbufsz]();
-      unsigned char readbuf[readbufsz];
-      if (read_hyphenation_exception_word(readbuf)) {
+      // C++03: unsigned char wordbuf[wordbuflen]();
+      unsigned char wordbuf[wordbuflen];
+      if (read_hyphenation_exception_word(wordbuf)) {
 	// See above regarding "slovenly typing" and Savannah #68230.
-	char *rbuf = reinterpret_cast<char *>(readbuf);
+	char *wbuf = reinterpret_cast<char *>(wordbuf);
 	unsigned char *breakpoints
 	  = static_cast<unsigned char *>(
-	    current_language->exceptions.lookup(rbuf));
+	    current_language->exceptions.lookup(wbuf));
 	if (breakpoints != 0 /* nullptr */)
-	  current_language->exceptions.remove(rbuf);
+	  current_language->exceptions.remove(wbuf);
       }
     } while (input_has_pending_argument());
   }

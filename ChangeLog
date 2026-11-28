@@ -1,5 +1,13 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp
+	(remove_hyphenation_exception_words_request): Trivially
+	refactor.  Rename local `readbuf` to `wordbuf`, and size it
+	using the file global `wordbuflen`, already used by the `hw`
+	request handler.  Rename local `rbuf` to `wbuf`.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp: Trivially refactor.
 	(print_hyphenation_exceptions_request): Rename this...
 	(print_hyphenation_exception_words_request): ...to this, for
