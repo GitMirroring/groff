@@ -1,5 +1,14 @@
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Regression-test a memory leak in troff's
+	`add_hyphenation_exception_words_request()`.
+
+	* src/roff/groff/tests/leak-add-hyphenation-exception-word.sh:
+	New file; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run test.
+
+2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp
 	(remove_hyphenation_exception_words_request): Trivially
 	refactor.  Rename local `readbuf` to `wordbuf`, and size it
