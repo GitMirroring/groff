@@ -2654,6 +2654,12 @@ void token::next()
 	type = TOKEN_NODE;
 	return;
       case 'e':
+	if (curenv->get_was_line_interrupted()) {
+	  warning(WARN_SYNTAX, "ignoring escaped '%1' on input line"
+		  " after output line continuation escape sequence",
+		  char(cc));
+	  break;
+	}
 	goto ESCAPE_e;
       case 'E':
 	maybe_warn_about_portability(cc);

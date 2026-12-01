@@ -1,5 +1,19 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/input.cpp (token::next): If encountering `\e`
+	after `\c`, throw warning in category "syntax" and abort
+	processing of escape sequence instead of trying to add it as a
+	"character" to the pending output line and tripping an assertion
+	failure.
+
+	Fixes <https://savannah.gnu.org/bugs/?68982>.  Problem
+	introduced by me in commit d02c13130, 2025-10-21.  I had put the
+	assert(3) in deliberately to catch this sort of oversight.
+	Discovered while investigating FreeBSD #301285, which is kind of
+	a shotgun blast of a fuzzing report.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[groff]: Regression-test Savannah #68982.
 
 	* src/roff/groff/tests/\
