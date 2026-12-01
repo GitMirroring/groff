@@ -1,5 +1,19 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/token.h (class token)
+	(input_has_pending_argument)
+	(read_identifier)
+	(read_long_identifier)
+	(define_character)
+	(read_title_parts)
+	(read_measurement)
+	(read_measurement_crement)
+	(read_integer_crement): Fix code style nit.  Drop names of
+	unambiguous parameters from member function declaration,
+	Stroustrup-style.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/input.cpp (interpolate_number_format): Slightly
 	refactor.  Arrange handling of valid input on the "happy path".
 

@@ -99,8 +99,8 @@ public:
   bool is_tab();
   bool is_leader();
   bool is_backspace();
-  bool is_usable_as_delimiter(bool /* report_error */ = false,
-    enum delimiter_context /* context */ = DELIMITER_GROFF_EXPRESSION);
+  bool is_usable_as_delimiter(bool = false,
+      enum delimiter_context = DELIMITER_GROFF_EXPRESSION);
   bool is_dummy();
   bool is_transparent_dummy();
   bool is_transparent();
@@ -120,7 +120,7 @@ public:
   bool add_to_zero_width_node_list(node **);
   void make_space();
   void make_newline();
-  void describe_node(char * /* buf */, size_t /* bufsz */);
+  void describe_node(char *, size_t);
   const char *description();
 
   friend void process_input_stack();
@@ -129,11 +129,11 @@ public:
 
 extern token tok;		// the current token
 
-extern bool input_has_pending_argument(bool /* peeking */ = false);
+extern bool input_has_pending_argument(bool = false);
 extern void skip_rest_of_argument();
 extern void skip_line();
-extern symbol read_identifier(bool /* want_diagnostic */ = false);
-extern symbol read_long_identifier(bool /* want_diagnostic */ = false);
+extern symbol read_identifier(bool = false);
+extern symbol read_long_identifier(bool = false);
 extern void handle_initial_title();
 extern charinfo *read_character(); // TODO?: bool /* want_diagnostic */ = false
 extern char *read_rest_of_line_as_argument();
@@ -145,22 +145,19 @@ enum char_mode {
   CHAR_SPECIAL_FALLBACK
 };
 
-extern void define_character(char_mode,
-			     const char * /* font_name */ = 0 /* nullptr */);
+extern void define_character(char_mode, const char * = 0 /* nullptr */);
 
 class hunits;
-extern void read_title_parts(node **part, hunits *part_width);
+extern void read_title_parts(node **, hunits *);
 
-extern bool read_measurement(units * /* result */,
-			     unsigned char /* si */, // TODO: grochar
-			     bool /* is_mandatory */ = false);
+extern bool read_measurement(units *, unsigned char /* TODO: grochar */,
+			     bool = false);
 extern bool read_integer(int *result);
 
-extern bool read_measurement_crement(units * /* result */,
-				     unsigned char /* si */, // TODO: grochar
-				     units /* operand */);
-extern bool read_integer_crement(int * /* result */,
-				 int /* operand */);
+extern bool read_measurement_crement(units *,
+				     unsigned char /* TODO: grochar */,
+				     units);
+extern bool read_integer_crement(int *, int);
 
 extern void interpolate_register(symbol, int);
 
