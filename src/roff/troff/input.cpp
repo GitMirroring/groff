@@ -6289,8 +6289,9 @@ void interpolate_register(symbol nm, int inc)
 static void interpolate_number_format(symbol nm)
 {
   reg *r = static_cast<reg *>(register_dictionary.lookup(nm));
-  if (r != 0 /* nullptr */)
-    input_stack::push(make_temp_iterator(r->get_format()));
+  if (0 /* nullptr */ == r)
+    return;
+  input_stack::push(make_temp_iterator(r->get_format()));
 }
 
 static bool read_delimited_measurement(units *n,

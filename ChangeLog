@@ -1,5 +1,10 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/input.cpp (interpolate_number_format): Slightly
+	refactor.  Arrange handling of valid input on the "happy path".
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/node.cpp (make_glyph_node): Strengthen checks
 	of invariants when (not) making a glyph node from a potentially
 	invalid special character identifier.
