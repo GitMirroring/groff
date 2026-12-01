@@ -409,16 +409,9 @@ static void define_register_request() // .nr
       register_dictionary.define(nm, r);
     }
     r->set_value(v);
-    if (tok.is_space()) {
-      if (input_has_pending_argument()
-	  && read_measurement(&v,
-			      (unsigned char)('u'))) // TODO: grochar
+    if (input_has_pending_argument())
+      if (read_measurement(&v, (unsigned char)('u'))) // TODO: grochar
 	r->set_increment(v);
-    }
-    else if (input_has_pending_argument() && !tok.is_tab())
-      warning(WARN_SYNTAX, "expected end of line or an auto-increment"
-	      " argument in register definition request; got %1",
-	      tok.description());
   }
   skip_line();
 }

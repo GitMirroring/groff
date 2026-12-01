@@ -1,5 +1,13 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/reg.cpp (define_register_request): Simplify
+	validation logic.  We don't need to test `tok.is_space()` if
+	we're going to immediately test `input_has_pending_argument()`
+	afterward.  Drop custom warning diagostic in favor of letting
+	the one `read_measurement()` emits do the work.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[troff]: Trivially refactor.
 
 	* src/roff/troff/token.h (class token): Rename member function
