@@ -1,5 +1,13 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[groff]: Regression-test Savannah #68982.
+
+	* src/roff/groff/tests/\
+	backslash-e-after-c-does-not-fail-assertion.sh: New file; do it.
+	* src/roff/groff/groff.am: Update `groff_TESTS` to run test.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	Fix Savannah #68908.
 
 	* Makefile.am: Define new macro, `REVISION_NUM`, which is
