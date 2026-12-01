@@ -1,5 +1,18 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (select_font): Reject font identifiers
+	exactly matching `.` or `..` as erroneous.  These are guaranteed
+	to not be openable as font file descriptions on most known
+	operating systems, so we should not even try passing them to the
+	font description file opening logic in libgroff.
+
+	* doc/groff.texi.in (Selecting Fonts, Warnings):
+	* man/groff.7.man.in (Request short reference):
+	* man/groff_diff.7.man (New requests):
+	* src/roff/troff.1.man (Warnings): Document it.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/input.cpp (token::next): If encountering `\e`
 	after `\c`, throw warning in category "syntax" and abort
 	processing of escape sequence instead of trying to add it as a

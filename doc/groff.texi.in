@@ -506,7 +506,7 @@ Documentation License''.
 @title groff
 @subtitle The GNU implementation of @code{troff}
 @subtitle version @VERSION@
-@subtitle November 2026
+@subtitle December 2026
 @author Trent@tie{}A.@: Fisher
 @author Werner Lemberg
 @author G.@tie{}Branden Robinson
@@ -13315,8 +13315,11 @@ If
 @var{font}
 is
 @samp{DESC},
+@samp{.},
+or
+@samp{..};
 if the mounting position is not an abstract style
-and no font is mounted there,
+and no font is mounted there;
 or if the mounting position is negative,
 the formatter ignores the request.@footnote{GNU
 @command{troff} @c GNU
@@ -23968,7 +23971,8 @@ occurs in compatibility mode.
 
 @item font
 @itemx 131072
-An attempt was made to select a font that does not exist.
+An attempt was made to select a font that has an invalid name
+or does not exist.
 This category is enabled by default.
 
 @item ig

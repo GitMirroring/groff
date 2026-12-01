@@ -1383,7 +1383,7 @@ void select_font(symbol s)
       (void) curenv->select_font(int(val));
   }
   else {
-    if (s == "DESC")
+    if ((s == "DESC") || (s == ".") || (s == ".."))
       error("'%1' is not a valid font name", s.contents());
     else if (!curenv->select_font(s))
       warning(WARN_FONT, "cannot select font '%1'", s.contents());

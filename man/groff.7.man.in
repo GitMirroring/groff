@@ -4125,8 +4125,10 @@ If
 .I font
 is
 .RB \[lq] DESC \[rq],
+.RB \[lq] . \[rq],
+.RB \[lq] .. \[rq];
 if the mounting position is not an abstract style
-and no font is mounted there,
+and no font is mounted there;
 or if the mounting position is negative,
 the formatter ignores the request.
 .
