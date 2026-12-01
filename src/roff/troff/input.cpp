@@ -3983,13 +3983,13 @@ void process_input_stack()
 		tok.description());
       else {
 	can_accept_control_character = false;
-	tok.process();
+	tok.format();
       }
       break;
     default:
       {
 	can_accept_control_character = false;
-	tok.process();
+	tok.format();
 	break;
       }
     }
@@ -6742,7 +6742,7 @@ static void do_width() // \w
     if (tok == start_token
 	&& (want_att_compat || input_stack::get_level() == start_level))
       break;
-    tok.process();
+    tok.format();
   }
   env.wrap_up_tab();
   units x = env.get_input_line_position().to_units();
@@ -6797,7 +6797,7 @@ void read_title_parts(node **part, hunits *part_width)
 	  && (page_character == ci))
 	interpolate_register(percent_symbol, 0);
       else
-	tok.process();
+	tok.format();
       tok.next();
     }
     curenv->wrap_up_tab();
@@ -7485,7 +7485,7 @@ static bool are_comparands_equal()
 	  && (want_att_compat
 	      || (input_stack::get_level() == delim_level)))
         break;
-      tok.process();
+      tok.format();
     }
     curenv = &env2;
   }
@@ -9467,7 +9467,7 @@ bool token::add_to_zero_width_node_list(node **pp)
   return true;
 }
 
-void token::process()
+void token::format()
 {
   if (possibly_handle_first_page_transition())
     return;
@@ -10822,7 +10822,7 @@ node *charinfo_to_node_list(charinfo *ci, const environment *envp)
       break;
     }
     else
-      tok.process();
+      tok.format();
   }
   node *n = curenv->extract_output_line();
   input_stack::remove_boundary();

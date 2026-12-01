@@ -1,5 +1,24 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[troff]: Trivially refactor.
+
+	* src/roff/troff/token.h (class token): Rename member function
+	`process()` to `format()`, because its operation is more
+	specific than "processing"; it's the method that one calls when
+	one wants to format a token in the current diversion and
+	environment.
+	* src/roff/troff/input.cpp (token::process): Rename this...
+	(token::format): ...to this.
+	(process_input_stack)
+	(do_width)
+	(read_title_parts)
+	(are_comparands_equal)
+	(charinfo_to_node_list): Update call sites.  Recall that
+	`\w`, the `tl` request, and control flow requests can employ a
+	temporary environment.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/token.h (class token)
 	(input_has_pending_argument)
 	(read_identifier)

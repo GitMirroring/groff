@@ -80,7 +80,7 @@ public:
   token(const token &);
   void operator=(const token &);
   void next();
-  void process();
+  void format();
   void skip_spaces();
   void diagnose_non_character();
   int nspaces();		// is_space() as integer
