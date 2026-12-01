@@ -5701,19 +5701,24 @@ static node *make_glyph_node(charinfo *s, environment *env,
 	    warning(WARN_CHAR, "cannot format input character code %1",
 		    int(input_code));
 	}
-	else if (s->nm.contents()) {
-	  // If the contents are empty, get_char_for_escape_parameter()
-	  // should already have thrown an error.
+	else {
+	  // get_char_for_escape_parameter() should have ensured that
+	  // charinfo `s` is backed by storage.
+	  assert(s->nm.contents() != 0 /* nullptr */);
+	  if (0 /* nullptr */ == s->nm.contents()) // NDEBUG
+	    return 0 /* nullptr */;
 	  symbol nm = s->nm;
 	  const char *str = nm.contents();
-	  if (str[0] != '\0') {
-	    char quote = '\'';
-	    if (nm.contains(quote))
-	      quote = '"';
-	    const char *backslash = (str[1] == '\0') ? "\\" : "";
-	    warning(WARN_CHAR, "special character %1%2%3%1 not defined",
-		    quote, backslash, str);
-	  }
+	  // The special character identifier should not be empty.
+	  assert(str[0] != '\0');
+	  if ('\0' == str[0]) // NDEBUG
+	    return 0 /* nullptr */;
+	  char quote = '\'';
+	  if (nm.contains(quote))
+	    quote = '"';
+	  const char *backslash = (str[1] == '\0') ? "\\" : "";
+	  warning(WARN_CHAR, "special character %1%2%3%1 not defined",
+		  quote, backslash, str);
 	}
       }
       return 0 /* nullptr */;

@@ -1,5 +1,11 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/node.cpp (make_glyph_node): Strengthen checks
+	of invariants when (not) making a glyph node from a potentially
+	invalid special character identifier.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	[libgroff]: Add `is_valid_to_troff()` member function to
 	`symbol` class.
 
