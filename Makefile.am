@@ -527,11 +527,15 @@ endif
 # REVISION is the full revision given by git-version-gen, which can
 # have non-alphanumeric symbols.
 #
+# REVISION_NUM is 'REVISION' truncated at the first non-digit; this is
+# what gets stored in GNU troff's `.Y` register.
+#
 # configure.ac expands the related GROFF_MAKE_SHORT_VERSION macro.
 
 MAJOR_VERSION = `echo $(VERSION) | cut -d . -f 1`
 MINOR_VERSION = `echo $(VERSION) | cut -d . -f 2`
 REVISION      = `echo $(VERSION) | cut -d . -f 3`
+REVISION_NUM  = `echo $(VERSION) | cut -d . -f 3 | sed 's/[^0-9].*//'`
 
 # Non-recursive makefile system.  See Automake manual '7.3 An
 # Alternative Approach to Subdirectories'.  We use a single Makefile.am

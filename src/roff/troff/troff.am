@@ -55,7 +55,7 @@ src/roff/troff/majorminor.cpp: .version
 	$(AM_V_at)printf 'const char *minor_version = "%s";\n' \
 	  $(MINOR_VERSION) >> $@.tmp
 	$(AM_V_at)printf 'const char *revision = "%s";\n' \
-	  $(REVISION) >> $@.tmp
+	  $(REVISION_NUM) >> $@.tmp
 	$(AM_V_GEN)mv $@.tmp $@
 
 

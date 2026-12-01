@@ -1,3 +1,17 @@
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
+	Fix Savannah #68908.
+
+	* Makefile.am: Define new macro, `REVISION_NUM`, which is
+	`REVISION` truncated at the first character that is not a
+	decimal digit.
+	* src/roff/troff/troff.am (src/roff/troff/majorminor.cpp):
+	Interpolate `REVISION_NUM`, not `REVISION` into generated file.
+
+	Fixes <https://savannah.gnu.org/bugs/?68908>.  Problem dates
+	back to refactoring of groff build to compute version number
+	from Git information; commit 1264531310, 2018-01-14.
+
 2026-11-28  G. Branden Robinson <g.branden.robinson@gmail.com>
 
 	[groff]: Regression-test Savannah #68908.
