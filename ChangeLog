@@ -1,5 +1,11 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/include/symbol.h: Fix code style nit.  Declare utility
+	function `symbol` with `extern`, as is the practice for most
+	"public" functions in groff's header files.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/env.cpp (select_font): Reject font identifiers
 	exactly matching `.` or `..` as erroneous.  These are guaranteed
 	to not be openable as font file descriptions on most known
