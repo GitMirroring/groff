@@ -1,5 +1,14 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	[libgroff]: Add `is_valid_to_troff()` member function to
+	`symbol` class.
+
+	* src/include/symbol.h (class symbol): Declare it.
+	* src/libs/libgroff/symbol.cpp (symbol::is_valid_to_troff):
+	Define it.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/include/symbol.h: Fix code style nit.  Declare utility
 	function `symbol` with `extern`, as is the practice for most
 	"public" functions in groff's header files.

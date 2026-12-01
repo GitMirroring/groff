@@ -171,6 +171,23 @@ symbol catenate(symbol s1, symbol s2)
   return res;
 }
 
+bool symbol::is_valid_to_troff() const
+{
+  bool is_valid = true;
+  size_t len = strlen(s);
+  if (0 == len)
+    return false;
+  for (size_t i = 0; i < len; i++) {
+    char c = s[i];
+    // Spaces and C0, C1 controls are invalid.  DEL and Latin-1 are not.
+    if ((c <= 32) || ((c > 127) && (c < 160))) {
+      is_valid = false;
+      break;
+    }
+  }
+  return is_valid;
+}
+
 // Compute length of JSON representation of object.
 size_t symbol::json_length() const
 {

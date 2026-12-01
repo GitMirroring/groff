@@ -41,6 +41,7 @@ public:
   bool contains(char) const;
   bool is_null() const; // empty _or_ invalid
   bool is_empty() const;
+  bool is_valid_to_troff() const;
   size_t json_length() const;
   const char *json_extract() const;
   void json_dump() const;
