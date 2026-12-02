@@ -3837,7 +3837,7 @@ static void print_environment_request() // .pev
 	fflush(stderr);
 	e->dump();
       }
-    } while(input_has_pending_argument());
+    } while (input_has_pending_argument());
   }
   else {
     errprint("environment stack:\n");

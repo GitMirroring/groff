@@ -3889,7 +3889,7 @@ void vline_node::vertical_extent(vunits *min, vunits *max)
 static void ascii_print_node_list(ascii_output_file *ascii, node *n)
 {
   node *nn = n;
-  while(nn != 0 /* nullptr */) {
+  while (nn != 0 /* nullptr */) {
     nn->ascii_print(ascii);
     nn = nn->next;
   }

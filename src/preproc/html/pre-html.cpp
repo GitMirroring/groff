@@ -376,10 +376,10 @@ static char *get_image_generator(void)
     if (0 == (strncmp(linebuf, keyword, keyword_len))) {
       cursor += keyword_len;
       // At least one space or tab is required.
-      if(!(' ' == *cursor) || ('\t' == *cursor))
+      if (!(' ' == *cursor) || ('\t' == *cursor))
 	continue;
       cursor++;
-      while((cursor < end) && ((' ' == *cursor) || ('\t' == *cursor)))
+      while ((cursor < end) && ((' ' == *cursor) || ('\t' == *cursor)))
 	cursor++;
       if (cursor == end)
 	continue;
@@ -1851,7 +1851,7 @@ int main(int argc, char **argv)
     fprintf(stderr, "%2d: %s\n", i, argv[i]);
   FILE *dump = fopen(DEBUG_FILE("pre-html-data"), "wb");
   if (dump != 0 /* nullptr */) {
-    while((int ch = fgetc(stdin)) >= 0)
+    while ((int ch = fgetc(stdin)) >= 0)
       fputc(ch, dump);
     fclose(dump);
   }
@@ -1874,7 +1874,7 @@ int main(int argc, char **argv)
   bool have_file_operand = false;
   while (operand_index < argc) {
     if (argv[operand_index][0] != '-') {
-      if(!do_file(argv[operand_index]))
+      if (!do_file(argv[operand_index]))
 	exit(EXIT_FAILURE);
       have_file_operand = true;
     }
