@@ -200,7 +200,7 @@
 
 	* src/preproc/tbl/main.cpp (describe_character): Be ISO C++98-
 	correct.  Don't try to statically allocate a VLA.  Use a pointer
-	to heap memory instead.  Fixes `-Wvla-cxx-extension`
+	to heap memory instead.  Fixes `-Wvla-cxx-extension` and
 	`-Wgnu-folding-constant` warnings from Clang 21.
 
 2026-11-23  G. Branden Robinson <g.branden.robinson@gmail.com>
