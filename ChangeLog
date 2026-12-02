@@ -1,5 +1,14 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/node.cpp (print_font_properties_request): Drop
+	quotation marks from around font identifier.  Since a *roff
+	identifier cannot contain spaces, it's not ambiguous in the
+	context of this report.
+	* src/roff/groff/tests/pft-request-works.sh: Update text
+	expectations.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/reg.cpp (define_register_request): Simplify
 	validation logic.  We don't need to test `tok.is_space()` if
 	we're going to immediately test `input_has_pending_argument()`

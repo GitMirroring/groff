@@ -19,6 +19,6 @@ groff="${abs_top_builddir:-.}/test-groff"
 
 error=$(printf '.pft S\n' | "$groff" -T ps 2>&1)
 echo "$error"
-echo "$error" | grep -qx "font 'S'"
+echo "$error" | grep -qx "font S"
 
 # vim:set autoindent expandtab shiftwidth=4 tabstop=4 textwidth=72:

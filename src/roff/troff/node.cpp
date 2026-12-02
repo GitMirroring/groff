@@ -7720,7 +7720,7 @@ static void print_font_properties_request() // .pft
     mp = finfo.position;
     ump = finfo.unresolved_position;
     if (finfo.requested_name != 0 /* nullptr */)
-      errprint(" '%1'", finfo.requested_name);
+      errprint(" %1", finfo.requested_name);
     else
       errprint(" mounting position %1", ump);
     if (mp != ump)
