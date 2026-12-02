@@ -23,7 +23,7 @@ troff
      $ groff -M "$HOME"
      $ GROFF_TMAC_PATH="$HOME" groff
 
-*  The `ne` request no longer performs an operation if it is given an
+*  The `ev` and `ne` requests no longer perform an operation if given an
    invalid argument.  This change is inconsistent with AT&T troff but
    more consistent with general *roff syntax.
 
