@@ -3833,9 +3833,7 @@ static void print_environment_request() // .pev
       }
       e = static_cast<environment *>(env_dictionary.lookup(s));
       if (e != 0 /* nullptr */) {
-	// If you end your environment name with a colon, I got no
-	// sympathy for ya.
-	errprint("environment %1:\n", s.contents());
+	errprint("environment %1\n", s.contents());
 	fflush(stderr);
 	e->dump();
       }

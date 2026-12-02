@@ -1,5 +1,15 @@
 2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
 
+	* src/roff/troff/env.cpp (print_environment_request): Drop colon
+	after environment name in argumentful form.  Since a *roff
+	identifier cannot contain spaces, it's not ambiguous in the
+	context of this report, and with the colon, _could_ become
+	ambiguous if someone names an environment with a trailing colon.
+	* src/roff/groff/tests/pev-request-works.sh: Update text
+	expectations.
+
+2026-12-01  G. Branden Robinson <g.branden.robinson@gmail.com>
+
 	* src/roff/troff/node.cpp (print_font_properties_request): Drop
 	quotation marks from around font identifier.  Since a *roff
 	identifier cannot contain spaces, it's not ambiguous in the

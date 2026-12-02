@@ -39,11 +39,11 @@ error=$(printf '%s\n' "$input" | "$groff" -T ps 2>&1)
 echo "$error"
 
 echo 'checking report of environment 0' >&2
-echo "$error" | sed '/environment 1:/,$d' \
+echo "$error" | sed '/environment 1/,$d' \
     | grep -Fq "resolved font selection: 1 ('TR')" || wail
 
 echo 'checking report of environment 1' >&2
-echo "$error" | sed '1,/environment 1:/d' \
+echo "$error" | sed '1,/environment 1/d' \
     | grep -Eq "resolved font selection: [0-9]+ \('TI'\)" || wail
 
 echo 'checking environment summary report (stacked environments)' >&2
